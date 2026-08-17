@@ -1,0 +1,3886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Procession · The Rise of Nationalism in Europe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Archivo:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plate:#123430;
+  --panel:#18423B;
+  --panel-2:#1E4E45;
+  --paper:#EDE5CE;
+  --paper-dim:#CFC5A9;
+  --ink:#15231F;
+  --gold:#D8A93C;
+  --flag:#B02A24;
+  --stamp:#2E7A5E;
+  --stamp-lt:#43A47C;
+  --dim:#9DB8AC;
+  --edge:rgba(237,229,206,.20);
+  --disp:'Fraunces',Georgia,'Times New Roman',serif;
+  --body:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --mono:'Space Mono',ui-monospace,Menlo,'Courier New',monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--plate);
+  background-image:
+    repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 5px),
+    radial-gradient(ellipse at 15% -8%,rgba(216,169,60,.10),transparent 60%);
+  color:var(--paper);
+  font-family:var(--body);
+  font-size:16px;line-height:1.55;
+  padding-bottom:74px;
+  overflow-x:hidden;
+}
+main{max-width:700px;margin:0 auto;padding:14px 13px 0}
+
+/* ---------- header: the postal docket ---------- */
+header{position:sticky;top:0;z-index:30;background:var(--plate);border-bottom:1px solid var(--edge)}
+.hdr{max-width:700px;margin:0 auto;padding:9px 13px 8px;display:flex;gap:11px;align-items:stretch}
+.rankmark{
+  position:relative;flex:0 0 104px;background:var(--paper);color:var(--ink);
+  padding:7px 8px 8px;border-radius:1px;box-shadow:2px 2px 0 rgba(0,0,0,.32);
+  transition:background .5s ease
+}
+.rankmark::after{
+  content:"";position:absolute;inset:-1px;pointer-events:none;
+  background-image:
+    radial-gradient(circle 4px at 6px 0,var(--plate) 97%,transparent 100%),
+    radial-gradient(circle 4px at 6px 100%,var(--plate) 97%,transparent 100%),
+    radial-gradient(circle 4px at 0 6px,var(--plate) 97%,transparent 100%),
+    radial-gradient(circle 4px at 100% 6px,var(--plate) 97%,transparent 100%);
+  background-size:12px 10px,12px 10px,10px 12px,10px 12px;
+  background-position:0 0,0 100%,0 0,100% 0;
+  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;
+}
+.rankmark .val{font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;display:block}
+.rankmark .who{font-family:var(--disp);font-weight:700;font-size:18px;line-height:1.03;display:block;margin:2px 0 1px}
+.rankmark .pos{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;opacity:.72;display:block}
+.rankmark.near{background:var(--gold)}
+.rankmark.arrived{background:var(--stamp-lt);color:#0B2019}
+.hmeta{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.hmeta h1{font-family:var(--disp);font-size:13px;font-weight:600;margin:0 0 5px;color:var(--paper)}
+.hmeta h1 span{color:var(--dim);font-weight:400}
+.train{position:relative;height:9px;background:#0D2723;border:1px solid var(--edge);overflow:hidden}
+.train i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--stamp),var(--gold));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.train u{position:absolute;top:0;bottom:0;width:1px;background:var(--edge)}
+.hstat{display:flex;justify-content:space-between;gap:6px;font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-top:4px;letter-spacing:.03em}
+.hstat b{color:var(--gold);font-weight:700}
+
+/* ---------- the sheet: accumulating stamps ---------- */
+.sheet{max-width:700px;margin:0 auto;padding:6px 13px 7px;display:flex;align-items:center;gap:3px;flex-wrap:wrap;border-bottom:2px solid var(--panel)}
+.sheet .sq{flex:0 0 auto;animation:pop .4s cubic-bezier(.2,1.5,.4,1) both}
+.sheet .more{font-family:var(--mono);font-size:9px;color:var(--dim);margin-left:3px}
+@keyframes pop{from{opacity:0;transform:translateY(4px) scale(.6)}to{opacity:1;transform:none}}
+
+/* ---------- screens ---------- */
+.screen{display:none}
+.screen.on{display:block;animation:fade .22s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+h2{font-family:var(--disp);font-weight:700;font-size:25px;line-height:1.1;margin:5px 0 8px;letter-spacing:-.01em}
+h3{font-family:var(--disp);font-weight:600;font-size:16.5px;margin:0 0 6px}
+p{margin:0 0 10px}
+.small{font-size:13.5px;color:var(--dim);line-height:1.5}
+.intro{border-left:3px solid var(--gold);padding:2px 0 2px 12px;margin:14px 0 18px}
+.tri{height:4px;display:flex;margin:0 0 14px}
+.tri span{flex:1}
+.tri span:nth-child(1){background:#1A1A1A}
+.tri span:nth-child(2){background:var(--flag)}
+.tri span:nth-child(3){background:var(--gold)}
+.back{background:none;border:none;color:var(--dim);font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:9px 0;cursor:pointer}
+.back:focus-visible,.opt:focus-visible,.tile:focus-visible,.btn:focus-visible,.chip:focus-visible,.pair:focus-visible,.colbtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---------- zone tiles ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{
+  position:relative;text-align:left;cursor:pointer;font-family:inherit;color:var(--paper);
+  background:var(--panel);border:1px solid var(--edge);border-top:3px solid var(--panel-2);
+  padding:10px 10px 11px;transition:background .18s ease,border-top-color .25s ease,transform .1s ease
+}
+.tile:hover{background:var(--panel-2)}
+.tile:active{transform:scale(.99)}
+.tile .zn{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--dim)}
+.tile .nm{display:block;font-family:var(--disp);font-weight:600;font-size:15px;line-height:1.18;margin:3px 0 4px}
+.tile .ct{font-family:var(--mono);font-size:9.5px;color:var(--stamp-lt)}
+.tile.part{border-top-color:var(--gold)}
+.tile.done{border-top-color:var(--stamp-lt);background:#17453A}
+.tile .mark{position:absolute;right:6px;bottom:6px;opacity:.85}
+.wide{grid-column:1/-1}
+
+/* ---------- buttons ---------- */
+.btn{display:block;width:100%;padding:12px;margin-top:9px;cursor:pointer;font-family:var(--disp);font-size:15px;font-weight:600;background:var(--gold);color:#231703;border:none;border-radius:1px;transition:filter .15s ease,transform .1s ease}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.995)}
+.btn.ghost{background:transparent;color:var(--paper);border:1px solid var(--edge)}
+.btn.green{background:var(--stamp-lt);color:#08201A}
+
+/* ---------- question card = a stamp on paper ---------- */
+.card{position:relative;background:var(--paper);color:var(--ink);padding:15px 14px 14px;margin:0 0 13px;box-shadow:2px 2px 0 rgba(0,0,0,.28)}
+.card::after{
+  content:"";position:absolute;inset:-1px;pointer-events:none;
+  background-image:
+    radial-gradient(circle 5px at 7px 0,var(--plate) 97%,transparent 100%),
+    radial-gradient(circle 5px at 7px 100%,var(--plate) 97%,transparent 100%),
+    radial-gradient(circle 5px at 0 7px,var(--plate) 97%,transparent 100%),
+    radial-gradient(circle 5px at 100% 7px,var(--plate) 97%,transparent 100%);
+  background-size:14px 12px,14px 12px,12px 14px,12px 14px;
+  background-position:0 0,0 100%,0 0,100% 0;
+  background-repeat:repeat-x,repeat-x,repeat-y,repeat-y;
+}
+.cmeta{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:#6C7A6E;text-transform:uppercase}
+.qt{font-family:var(--disp);font-size:17.5px;font-weight:600;line-height:1.3;margin:5px 0 11px;color:var(--ink)}
+.opt{display:flex;gap:9px;width:100%;text-align:left;align-items:flex-start;font-family:inherit;font-size:14.5px;line-height:1.42;color:var(--ink);background:rgba(21,35,31,.045);border:1px solid rgba(21,35,31,.16);padding:9px 10px;margin:0 0 7px;cursor:pointer;transition:background .14s ease,opacity .2s ease}
+.opt:hover:not(:disabled){background:rgba(21,35,31,.10)}
+.opt .k{font-family:var(--mono);font-size:11px;font-weight:700;color:#6C7A6E;flex:0 0 13px;padding-top:2px}
+.opt:disabled{cursor:default}
+.opt.out{opacity:.5;background:rgba(21,35,31,.03);border-style:dashed}
+.opt.out .k{text-decoration:line-through}
+.opt.right{background:rgba(46,122,94,.16);border-color:var(--stamp);border-left:3px solid var(--stamp)}
+.opt.right .k{color:var(--stamp)}
+.fb{font-size:13px;line-height:1.45;color:#4A5A4E;margin:-2px 0 9px 22px;padding-left:9px;border-left:2px solid var(--paper-dim)}
+.nudge{font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--stamp);margin:2px 0 8px}
+.why{margin-top:9px;padding:10px 11px;background:rgba(46,122,94,.10);border-top:2px solid var(--stamp);font-size:14px;line-height:1.5;color:var(--ink)}
+.why .lbl{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--stamp);margin-bottom:4px}
+.franking{position:absolute;top:9px;right:10px;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--stamp);border:1px solid var(--stamp);padding:2px 5px;transform:rotate(-4deg)}
+.franking.two{color:#8A6A12;border-color:#8A6A12}
+
+/* ---------- mini-games ---------- */
+.clock{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.08em;margin:2px 0 10px}
+.slots{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.slot{display:flex;gap:9px;align-items:flex-start;background:var(--panel);border:1px dashed var(--edge);padding:8px 9px;font-size:13.5px;line-height:1.35;color:var(--dim)}
+.slot.filled{border-style:solid;background:var(--panel-2);color:var(--paper)}
+.slot .num{font-family:var(--mono);font-size:10px;color:var(--gold);flex:0 0 14px;padding-top:2px}
+.pool{display:flex;flex-direction:column;gap:6px}
+.chip{text-align:left;font-family:inherit;font-size:13.5px;line-height:1.35;color:var(--ink);background:var(--paper);border:none;padding:9px 10px;cursor:pointer}
+.chip.used{opacity:.28;pointer-events:none}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pair{font-family:inherit;font-size:12.5px;line-height:1.3;text-align:left;color:var(--paper);background:var(--panel);border:1px solid var(--edge);padding:8px 9px;cursor:pointer}
+.pair.sel{background:var(--gold);color:#231703;border-color:var(--gold)}
+.pair.matched{background:rgba(46,122,94,.22);border-color:var(--stamp-lt);color:var(--dim);pointer-events:none}
+.pair.nope{animation:tilt .3s ease}
+@keyframes tilt{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.sortcard{background:var(--paper);color:var(--ink);font-family:var(--disp);font-size:17px;font-weight:600;line-height:1.3;padding:16px 14px;margin:4px 0 10px}
+.cols{display:flex;flex-direction:column;gap:6px}
+.colbtn{font-family:var(--disp);font-weight:600;font-size:14.5px;color:var(--paper);background:var(--panel);border:1px solid var(--edge);padding:11px;cursor:pointer}
+.colbtn.shake{animation:tilt .3s ease}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.tally>div{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.tally span{display:block;font-family:var(--body);font-size:11.5px;letter-spacing:0;text-transform:none;color:var(--dim);margin-top:4px;line-height:1.4}
+.result{background:var(--panel);border-left:3px solid var(--gold);padding:11px 12px;font-size:13.5px;line-height:1.5;margin:11px 0}
+.result.good{border-left-color:var(--stamp-lt)}
+.banner{background:var(--paper);color:var(--ink);padding:20px 14px;text-align:center;margin:12px 0}
+.banner .big{font-family:var(--disp);font-weight:700;font-size:27px;color:var(--stamp);letter-spacing:.02em}
+
+/* ---------- notes ---------- */
+.note-sec{margin:0 0 20px}
+.note-sec h3{color:var(--gold);border-bottom:1px solid var(--edge);padding-bottom:5px}
+.note{font-size:13.5px;line-height:1.5;color:var(--paper);margin:0 0 11px}
+.note em{display:block;font-family:var(--mono);font-size:10.5px;font-style:normal;letter-spacing:.04em;color:var(--dim);margin-bottom:3px}
+table.nums{width:100%;border-collapse:collapse;font-size:12.5px}
+table.nums td{border-bottom:1px solid var(--edge);padding:6px 4px;vertical-align:top}
+table.nums td:first-child{color:var(--dim);width:52%}
+table.nums td:last-child{font-family:var(--mono);font-size:11.5px;color:var(--gold)}
+.foot{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--dim);margin:26px 0 10px;line-height:1.7}
+@media (max-width:400px){.grid{grid-template-columns:1fr}.pairs{grid-template-columns:1fr}h2{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="rankmark" id="mark">
+      <span class="val" id="markVal">15 c · postes</span>
+      <span class="who" id="markWho">Russia</span>
+      <span class="pos" id="markPos">POSITION 1 / 11</span>
+    </div>
+    <div class="hmeta">
+      <h1>The Procession <span>· Nationalism in Europe</span></h1>
+      <div class="train" id="train"><i id="bar"></i></div>
+      <div class="hstat">
+        <span><b id="cval">0</b> c</span>
+        <span id="solvedCt">0 solved</span>
+        <span id="nextUp">Next: 130 c</span>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sheetStrip"></div>
+
+<main>
+
+<!-- HOME -->
+<section class="screen on" id="s-home">
+  <div class="tri"><span></span><span></span><span></span></div>
+  <div class="intro">
+    <div class="eyebrow">Chapter I · pages 3&ndash;28</div>
+    <h2>You are at the back of Sorrieu's procession.</h2>
+    <p class="small">In the 1848 print the peoples of the world march towards the statue of Liberty in order of how close they are to being a nation-state &mdash; the United States and Switzerland in front, Russia at the very back. That queue is your progress bar. Answer questions, mint stamps, and march forward.</p>
+    <p class="small"><b style="color:var(--stamp-lt)">A wrong tap costs nothing.</b> The option dims, tells you what it actually was, and the card stays open until you land it. Landing it on the second pick still pays.</p>
+  </div>
+
+  <div class="eyebrow" style="margin-bottom:8px">The twelve zones</div>
+  <div class="grid" id="zoneGrid"></div>
+
+  <div class="eyebrow" style="margin:20px 0 8px">Exercises</div>
+  <div class="grid">
+    <button class="tile" data-go="seq"><span class="zn">SPRINT</span><span class="nm">The Dates Box</span><span class="ct" id="c-seq"></span></button>
+    <button class="tile" data-go="sym"><span class="zn">BOX 3</span><span class="nm">Meanings of the Symbols</span><span class="ct" id="c-sym"></span></button>
+    <button class="tile" data-go="who"><span class="zn">BOARD</span><span class="nm">Who's Who in the Chapter</span><span class="ct" id="c-who"></span></button>
+    <button class="tile" data-go="sort"><span class="zn">SORTING</span><span class="nm">Whose Measure Was It?</span><span class="ct" id="c-sort"></span></button>
+    <button class="tile wide" data-go="cause"><span class="zn">DIAGNOSIS</span><span class="nm">Cause and Consequence</span><span class="ct" id="c-cause"></span></button>
+  </div>
+
+  <div class="eyebrow" style="margin:20px 0 8px">The assembly</div>
+  <div class="grid">
+    <button class="tile wide" data-go="boss" style="border-top-color:var(--flag)"><span class="zn">BOSS ROUND</span><span class="nm">The Frankfurt Parliament</span><span class="ct" id="c-boss"></span></button>
+    <button class="tile wide" data-go="notes"><span class="zn">REVISION</span><span class="nm">Your Revision Sheet</span><span class="ct" id="c-notes"></span></button>
+  </div>
+
+  <p class="foot">NCERT &middot; India and the Contemporary World II &middot; Chapter I<br>
+  <button class="back" id="resetBtn">Reset all progress</button></p>
+</section>
+
+<!-- ZONE -->
+<section class="screen" id="s-zone">
+  <button class="back" data-go="home">&larr; Back to the procession</button>
+  <div class="eyebrow" id="zEyebrow"></div>
+  <h2 id="zTitle"></h2>
+  <p class="small" id="zSub" style="margin-bottom:15px"></p>
+  <div id="qList"></div>
+  <button class="btn ghost" data-go="home">Back to the procession</button>
+  <div style="height:20px"></div>
+</section>
+
+<!-- SEQUENCE -->
+<section class="screen" id="s-seq">
+  <button class="back" data-go="home">&larr; Back to the procession</button>
+  <div class="eyebrow">Sequence sprint</div>
+  <h2 id="seqTitle"></h2>
+  <p class="small" id="seqSub"></p>
+  <div class="clock" id="seqClock">0.0 s</div>
+  <div class="slots" id="seqSlots"></div>
+  <div class="pool" id="seqPool"></div>
+  <div id="seqOut"></div>
+  <div style="height:20px"></div>
+</section>
+
+<!-- MATCH -->
+<section class="screen" id="s-match">
+  <button class="back" data-go="home">&larr; Back to the procession</button>
+  <div class="eyebrow" id="mEyebrow">Matching board</div>
+  <h2 id="mTitle"></h2>
+  <p class="small" id="mSub"></p>
+  <div class="pairs" id="matchGrid" style="margin-top:13px"></div>
+  <div id="matchOut"></div>
+  <div style="height:20px"></div>
+</section>
+
+<!-- SORT -->
+<section class="screen" id="s-sort">
+  <button class="back" data-go="home">&larr; Back to the procession</button>
+  <div class="eyebrow">Sorting game</div>
+  <h2>Whose measure was it?</h2>
+  <p class="small">The revolutionaries of 1789, Napoleon and the Congress of Vienna all rewrote flags, laws, borders and currencies &mdash; for opposite reasons. Tap the one this card belongs to.</p>
+  <div class="sortcard" id="sortCard"></div>
+  <div class="cols" id="sortCols"></div>
+  <div class="tally" id="sortTally"></div>
+  <div id="sortOut"></div>
+  <div style="height:20px"></div>
+</section>
+
+<!-- CAUSE -->
+<section class="screen" id="s-cause">
+  <button class="back" data-go="home">&larr; Back to the procession</button>
+  <div class="eyebrow">Diagnosis</div>
+  <h2>Cause and consequence</h2>
+  <p class="small">Six outcomes from the chapter. Pick the cause the text actually gives, not the one that sounds likely.</p>
+  <div id="causeBody"></div>
+  <div style="height:20px"></div>
+</section>
+
+<!-- BOSS -->
+<section class="screen" id="s-boss">
+  <button class="back" data-go="home">&larr; Leave the chamber</button>
+  <div class="eyebrow">Boss round &middot; Church of St Paul</div>
+  <h2 id="bossTitle">The Frankfurt Parliament</h2>
+  <div id="bossBody"></div>
+  <div style="height:20px"></div>
+</section>
+
+<!-- NOTES -->
+<section class="screen" id="s-notes">
+  <button class="back" data-go="home">&larr; Back to the procession</button>
+  <div class="eyebrow">Revision sheet</div>
+  <h2>What you have earned so far</h2>
+  <p class="small">Every explanation you have unlocked, in chapter order. The number board below is open from the start.</p>
+  <div id="notesBody"></div>
+  <div class="note-sec">
+    <h3>The number board</h3>
+    <table class="nums" id="numTable"></table>
+  </div>
+  <div style="height:20px"></div>
+</section>
+
+</main>
+
+<script>
+/* ================= DATA (edit here) ================= */
+var BANK = {
+ "meta": {
+  "zones": [
+   {
+    "id": 1,
+    "name": "Sorrieu's Procession",
+    "sub": "The 1848 print, Renan's essay, and what a nation-state actually is",
+    "count": 8
+   },
+   {
+    "id": 2,
+    "name": "La Patrie, Le Citoyen",
+    "sub": "1789 to 1813: the Revolution's measures and Napoleon's exported Code",
+    "count": 15
+   },
+   {
+    "id": 3,
+    "name": "The Patchwork Empire",
+    "sub": "Europe before nation-states: Habsburg peoples, aristocracy, new middle class",
+    "count": 9
+   },
+   {
+    "id": 4,
+    "name": "Liber and the Zollverein",
+    "sub": "What liberal nationalism stood for, in politics and in customs duties",
+    "count": 12
+   },
+   {
+    "id": 5,
+    "name": "Metternich's Order",
+    "sub": "Conservatism, the Treaty of Vienna, and censorship after 1815",
+    "count": 9
+   },
+   {
+    "id": 6,
+    "name": "Secret Societies",
+    "sub": "Underground revolutionaries and Mazzini's Young Italy and Young Europe",
+    "count": 7
+   },
+   {
+    "id": 7,
+    "name": "When France Sneezes",
+    "sub": "July 1830, Belgium, and the Greek war of independence",
+    "count": 9
+   },
+   {
+    "id": 8,
+    "name": "Das Volk and Volksgeist",
+    "sub": "Romanticism, Herder, the Grimms, and language as resistance in Poland",
+    "count": 10
+   },
+   {
+    "id": 9,
+    "name": "Hunger and Barricades",
+    "sub": "1830s hardship, Silesia 1845, and the 1848 revolution of the liberals",
+    "count": 12
+   },
+   {
+    "id": 10,
+    "name": "Architects of Nations",
+    "sub": "Bismarck's Germany, Cavour and Garibaldi's Italy, and the strange case of Britain",
+    "count": 20
+   },
+   {
+    "id": 11,
+    "name": "Marianne and Germania",
+    "sub": "Allegory: giving the nation a female face and reading its symbols",
+    "count": 9
+   },
+   {
+    "id": 12,
+    "name": "The Balkans and After",
+    "sub": "Nationalism turns narrow, meets imperialism, and ends in 1914",
+    "count": 7
+   }
+  ],
+  "ranks": [
+   {
+    "name": "Russia",
+    "note": "Last of the peoples named in the print",
+    "at": 0
+   },
+   {
+    "name": "Hungary",
+    "note": "Half the population spoke Magyar",
+    "at": 130
+   },
+   {
+    "name": "Ireland",
+    "note": "Incorporated into the United Kingdom in 1801",
+    "at": 290
+   },
+   {
+    "name": "England",
+    "note": "A nation forged by parliament, not revolution",
+    "at": 460
+   },
+   {
+    "name": "Poland",
+    "note": "A nation kept alive by music and language",
+    "at": 640
+   },
+   {
+    "name": "Lombardy",
+    "note": "An Italian-speaking province of the Habsburgs",
+    "at": 820
+   },
+   {
+    "name": "The Two Sicilies",
+    "note": "Where Garibaldi's volunteers landed in 1860",
+    "at": 1000
+   },
+   {
+    "name": "Austria",
+    "note": "Metternich's own empire, mid-procession",
+    "at": 1170
+   },
+   {
+    "name": "Germany",
+    "note": "Marching under a flag its Dukes had banned",
+    "at": 1320
+   },
+   {
+    "name": "France",
+    "note": "The revolutionary tricolour, just reaching the statue",
+    "at": 1460
+   },
+   {
+    "name": "At the Statue",
+    "note": "United States and Switzerland — already nation-states",
+    "at": 1580
+   }
+  ],
+  "seq": {
+   "title": "The Dates Box",
+   "sub": "Seven entries from the chapter's own list of important dates. Put them in order.",
+   "items": [
+    "1797 &middot; Napoleon invades Italy; the Napoleonic wars begin",
+    "1814-1815 &middot; Fall of Napoleon; the Vienna Peace Settlement",
+    "1821 &middot; The Greek struggle for independence begins",
+    "1848 &middot; Revolutions in Europe; peasants and workers revolt, middle classes demand constitutions and nation-states",
+    "1859-1870 &middot; Unification of Italy",
+    "1866-1871 &middot; Unification of Germany",
+    "1905 &middot; Slav nationalism gathers force in the Habsburg and Ottoman Empires"
+   ]
+  },
+  "symbols": [
+   [
+    "Broken chains",
+    "Being freed",
+    "The chains lie broken because the nation is no longer bound."
+   ],
+   [
+    "Breastplate with eagle",
+    "Symbol of the German empire &mdash; strength",
+    "The eagle is worn on the chest, over the heart of the empire."
+   ],
+   [
+    "Crown of oak leaves",
+    "Heroism",
+    "The German oak stands for heroism, which is why she wears it as a crown."
+   ],
+   [
+    "Sword",
+    "Readiness to fight",
+    "The blade alone means readiness; what is wrapped around it means the opposite."
+   ],
+   [
+    "Olive branch around the sword",
+    "Willingness to make peace",
+    "The branch tempers the blade."
+   ],
+   [
+    "Black, red and gold tricolour",
+    "Flag of the liberal-nationalists in 1848, banned by the Dukes of the German states",
+    "A flag the rulers outlawed and the marchers carried anyway."
+   ],
+   [
+    "Rays of the rising sun",
+    "Beginning of a new era",
+    "Sunrise for a nation that has not yet dawned."
+   ]
+  ],
+  "whoswho": [
+   [
+    "Fr&eacute;d&eacute;ric Sorrieu",
+    "French artist; four prints of 1848 imagining democratic and social Republics",
+    "His procession is this module's rank ladder."
+   ],
+   [
+    "Ernst Renan",
+    "French philosopher; 1882 Sorbonne lecture 'What is a Nation?'",
+    "He called a nation's existence a daily plebiscite."
+   ],
+   [
+    "Andreas Rebmann",
+    "Journalist of Mainz; German almanac cover of 1798",
+    "Member of a German Jacobin group."
+   ],
+   [
+    "Duke Metternich",
+    "Austrian Chancellor; hosted the Congress of Vienna",
+    "He called Mazzini the most dangerous enemy of the social order."
+   ],
+   [
+    "Giuseppe Mazzini",
+    "Founder of Young Italy and Young Europe; wanted a unified Italian republic",
+    "Born in Genoa in 1805, exiled in 1831."
+   ],
+   [
+    "Johann Gottfried Herder",
+    "German philosopher (1744-1803); das volk and volksgeist",
+    "True German culture lay among the common people."
+   ],
+   [
+    "Karol Kurpinski",
+    "Polish composer; turned the polonaise and mazurka into nationalist symbols",
+    "Music kept a partitioned nation alive."
+   ],
+   [
+    "Wilhelm Wolff",
+    "Journalist who described the Silesian weavers' uprising of 1845",
+    "His account gives 18,000 inhabitants and eleven weavers shot."
+   ],
+   [
+    "Friedrich List",
+    "Professor of Economics at T&uuml;bingen; wrote on the zollverein in 1834",
+    "Economy first, national feeling second."
+   ],
+   [
+    "Louise Otto-Peters",
+    "Political activist (1819-95); founded a women's journal and a feminist association",
+    "'Liberty is indivisible.'"
+   ],
+   [
+    "Otto von Bismarck",
+    "Prussian chief minister; architect of German unification",
+    "Three wars over seven years."
+   ],
+   [
+    "Count Camillo de Cavour",
+    "Chief Minister of Sardinia-Piedmont; neither revolutionary nor democrat",
+    "He spoke French better than Italian."
+   ],
+   [
+    "Giuseppe Garibaldi",
+    "Led the Expedition of the Thousand in 1860; the Red Shirts",
+    "A sailor in the merchant navy before he was a freedom fighter."
+   ],
+   [
+    "Philip Veit",
+    "Painted Germania on a cotton banner for the Church of St Paul, 1848",
+    "Hung from the ceiling above the Frankfurt deputies."
+   ],
+   [
+    "Lorenz Clasen",
+    "Commissioned in 1860 to paint Germania guarding the Rhine",
+    "'The German sword protects the German Rhine.'"
+   ]
+  ],
+  "sort": {
+   "cols": [
+    "Revolutionaries of 1789",
+    "Napoleon",
+    "Congress of Vienna"
+   ],
+   "cards": [
+    [
+     "A new tricolour flag replaces the royal standard",
+     0,
+     "This belongs to the measures taken to build collective identity among the French people."
+    ],
+    [
+     "The Estates General is renamed the National Assembly",
+     0,
+     "An assembly elected by the body of active citizens, and renamed."
+    ],
+    [
+     "Internal customs duties and dues are abolished within France",
+     0,
+     "Inside France, before Napoleon; not to be confused with the zollverein of 1834."
+    ],
+    [
+     "Regional dialects are discouraged and Parisian French becomes the common language",
+     0,
+     "Standardising the nation's tongue was a revolutionary measure."
+    ],
+    [
+     "The Civil Code of 1804 does away with privileges based on birth",
+     1,
+     "The Code carries a date, and that date is Napoleon's."
+    ],
+    [
+     "The feudal system is abolished and peasants are freed from serfdom and manorial dues in conquered lands",
+     1,
+     "This happened in the Dutch Republic, Switzerland, Italy and Germany, under French control."
+    ],
+    [
+     "Guild restrictions in the towns are removed",
+     1,
+     "Part of the same administrative package exported to the conquered territories."
+    ],
+    [
+     "Countless small principalities are turned into a confederation of 39 states",
+     1,
+     "The confederation was created by these administrative measures &mdash; and later left untouched."
+    ],
+    [
+     "The Bourbon dynasty is restored to power in France",
+     2,
+     "Undoing the Revolution was the object of this settlement."
+    ],
+    [
+     "The kingdom of the Netherlands, including Belgium, is set up in the north",
+     2,
+     "One of the barrier states built on France's boundaries."
+    ],
+    [
+     "Genoa is added to Piedmont, and Austria is given control of northern Italy",
+     2,
+     "Territory handed out to contain France and reward the victors."
+    ],
+    [
+     "Russia is given part of Poland and Prussia a portion of Saxony",
+     2,
+     "The eastern half of the same bargain."
+    ]
+   ]
+  },
+  "cause": [
+   {
+    "o": "Belgium breaks away from the United Kingdom of the Netherlands, 1830",
+    "opts": [
+     "The July Revolution in France sparked an uprising in Brussels",
+     "The Congress of Vienna dissolved the Dutch kingdom",
+     "Prussia annexed the territory on its western frontier"
+    ],
+    "a": 0,
+    "why": "When France sneezes, said Metternich, the rest of Europe catches cold &mdash; and the July Revolution proved it within weeks."
+   },
+   {
+    "o": "Eleven weavers are shot in a Silesian village, 1845",
+    "opts": [
+     "English machine-made cloth flooded the market that year",
+     "The contractor returned 24 hours later having requisitioned the army",
+     "The Prussian king ordered the weavers' guild dissolved"
+    ],
+    "a": 1,
+    "why": "Wolff's account is precise: the crowd marched at 2 p.m. on 4 June, the contractor fled, came back a day later with the army, and eleven weavers were shot."
+   },
+   {
+    "o": "The Frankfurt parliament is forced to disband, 1848",
+    "opts": [
+     "Friedrich Wilhelm IV accepted the crown and dissolved it",
+     "It ran out of money",
+     "Its middle-class deputies resisted workers' and artisans' demands and lost their support while aristocratic and military opposition grew, until troops were called in"
+    ],
+    "a": 2,
+    "why": "The king's refusal weakened it, but the chapter blames the eroded social basis: a parliament that would not carry the poor could not hold the street."
+   },
+   {
+    "o": "Polish priests and bishops are jailed or sent to Siberia",
+    "opts": [
+     "They refused to preach in Russian",
+     "They led the armed rebellion of 1831",
+     "They published folktales in Polish"
+    ],
+    "a": 0,
+    "why": "After the 1831 rebellion was crushed, the clergy used Polish in church gatherings and religious instruction, and refusal to preach in Russian was punished with jail or Siberia."
+   },
+   {
+    "o": "German commercial classes demand a unified economic territory",
+    "opts": [
+     "The zollverein had raised tariffs",
+     "Each of the 39 states had its own currency, weights and measures, with 11 customs barriers between Hamburg and Nuremberg",
+     "Napoleon had abolished the guilds"
+    ],
+    "a": 1,
+    "why": "The <i>elle</i> figures make the argument concrete: 54.7 cm in Frankfurt, 55.1 in Mainz, 65.6 in Nuremberg, 53.5 in Freiburg. The zollverein of 1834 was the answer, not the cause."
+   },
+   {
+    "o": "The Papal States are finally joined to Italy, 1870",
+    "opts": [
+     "Garibaldi's Red Shirts defeated the French garrison in 1867",
+     "The Pope agreed to unification after 1861",
+     "France withdrew its troops from Rome during its war with Prussia"
+    ],
+    "a": 2,
+    "why": "In 1867 the Red Shirts were no match for the combined French and Papal troops. Italy's last piece fell into place because of a German war."
+   }
+  ],
+  "numbers": [
+   [
+    "Sorrieu's prints, 1848",
+    "a series of 4"
+   ],
+   [
+    "Peoples following France in the print",
+    "Germany, Austria, Two Sicilies, Lombardy, Poland, England, Ireland, Hungary, Russia"
+   ],
+   [
+    "Renan's lecture at the Sorbonne",
+    "1882 (Renan, 1823-92)"
+   ],
+   [
+    "First clear expression of nationalism",
+    "French Revolution, 1789"
+   ],
+   [
+    "Napoleon invades Italy; Napoleonic wars begin",
+    "1797"
+   ],
+   [
+    "Rebmann's German almanac",
+    "1798"
+   ],
+   [
+    "Wolfe Tone's failed revolt in Ireland",
+    "1798"
+   ],
+   [
+    "Civil Code / Napoleonic Code",
+    "1804"
+   ],
+   [
+    "Battle Napoleon lost, in Fig. 5",
+    "Leipzig, 1813"
+   ],
+   [
+    "Fall of Napoleon; Vienna Peace Settlement",
+    "1814-1815"
+   ],
+   [
+    "Powers who met at Vienna",
+    "4 &mdash; Britain, Russia, Prussia, Austria"
+   ],
+   [
+    "German confederation left untouched at Vienna",
+    "39 states"
+   ],
+   [
+    "The Club of Thinkers caricature",
+    "c. 1820"
+   ],
+   [
+    "Greek struggle for independence begins",
+    "1821"
+   ],
+   [
+    "Greece under Ottoman rule since",
+    "the fifteenth century"
+   ],
+   [
+    "Byron dies of fever",
+    "1824"
+   ],
+   [
+    "Delacroix, The Massacre at Chios",
+    "1824; 4.19m x 3.54m; 20,000 Greeks said killed"
+   ],
+   [
+    "Mazzini born in Genoa",
+    "1805; exiled 1831 at the age of 24"
+   ],
+   [
+    "Young Europe founded in Berne",
+    "1833"
+   ],
+   [
+    "Garibaldi",
+    "1807-82; met Mazzini 1833; Piedmont uprising 1834; exile till 1848"
+   ],
+   [
+    "First upheaval of the age of revolutions",
+    "France, July 1830"
+   ],
+   [
+    "Polish armed rebellion against Russian rule",
+    "1831"
+   ],
+   [
+    "Treaty of Constantinople recognises Greece",
+    "1832"
+   ],
+   [
+    "Merchant from Hamburg to Nuremberg",
+    "1833; 11 customs barriers; about 5 per cent duty each"
+   ],
+   [
+    "An <i>elle</i> of cloth",
+    "Frankfurt 54.7 cm &middot; Mainz 55.1 cm &middot; Nuremberg 65.6 cm &middot; Freiburg 53.5 cm"
+   ],
+   [
+    "Zollverein formed at Prussia's initiative",
+    "1834; currencies cut from over thirty to two"
+   ],
+   [
+    "Grimm brothers born in Hanau",
+    "1785 and 1786; 6 years of travel; first collection 1812; 33-volume dictionary"
+   ],
+   [
+    "Herder",
+    "1744-1803"
+   ],
+   [
+    "Silesian weavers' revolt",
+    "1845; villages of 18,000 inhabitants; 4 June, 2 p.m.; back with the army after 24 hours; 11 weavers shot"
+   ],
+   [
+    "French suffrage granted in 1848",
+    "all adult males above 21"
+   ],
+   [
+    "Frankfurt parliament",
+    "18 May 1848; 831 elected representatives; Church of St Paul"
+   ],
+   [
+    "Otto-Peters' first newspaper issue",
+    "21 April 1849 (Otto-Peters, 1819-95)"
+   ],
+   [
+    "Anonymous letter to the editor",
+    "25 June 1850"
+   ],
+   [
+    "Habsburg autonomy for the Hungarians",
+    "1867"
+   ],
+   [
+    "Italian states in the mid-nineteenth century",
+    "7, of which 1 under an Italian princely house"
+   ],
+   [
+    "Sardinia-Piedmont defeats Austria",
+    "1859"
+   ],
+   [
+    "Expedition of the Thousand",
+    "1860; grew to about 30,000 Red Shirts"
+   ],
+   [
+    "Victor Emmanuel II proclaimed king of united Italy",
+    "1861"
+   ],
+   [
+    "Papal States joined to Italy",
+    "1870"
+   ],
+   [
+    "Unification of Italy / of Germany",
+    "1859-1870 / 1866-1871"
+   ],
+   [
+    "German unification wars",
+    "3 wars over 7 years &mdash; Austria, Denmark, France"
+   ],
+   [
+    "German empire proclaimed at Versailles",
+    "18 January 1871"
+   ],
+   [
+    "Von Werner's painting",
+    "2.7m x 2.7m; presented on Bismarck's 70th birthday, 1885"
+   ],
+   [
+    "Bismarck caricature in Figaro, Vienna",
+    "5 March 1870"
+   ],
+   [
+    "English parliament seizes power from the monarchy",
+    "1688"
+   ],
+   [
+    "Act of Union, England and Scotland",
+    "1707"
+   ],
+   [
+    "Ireland incorporated into the United Kingdom",
+    "1801"
+   ],
+   [
+    "Marianne postage stamps",
+    "1850 (15 C)"
+   ],
+   [
+    "Veit's Germania banner, Church of St Paul",
+    "1848 (earlier rendering 1836)"
+   ],
+   [
+    "H&uuml;bner's fallen Germania",
+    "1850"
+   ],
+   [
+    "Clasen's Germania guarding the Rhine",
+    "1860"
+   ],
+   [
+    "Balkan tension begins after",
+    "1871"
+   ],
+   [
+    "Slav nationalism gathers force",
+    "1905"
+   ],
+   [
+    "Nationalism aligned with imperialism leads to disaster",
+    "1914"
+   ]
+  ]
+ },
+ "questions": [
+  {
+   "z": 1,
+   "q": "How many prints were there in the series Frédéric Sorrieu prepared in 1848?",
+   "o": [
+    "Two",
+    "Three",
+    "Four",
+    "Six"
+   ],
+   "a": 2,
+   "n": [
+    "Two is not the chapter's figure; the text says a series of four, of which only the first is reproduced as Fig. 1.",
+    "Three is a tempting near-miss, but the chapter is specific: a series of four prints.",
+    null,
+    "Six overshoots. Four is the number given, and only the first print is described in detail."
+   ],
+   "w": "Sorrieu, a French artist, prepared a series of <i>four</i> prints in 1848 visualising his dream of a world made up of 'democratic and social Republics'. The chapter only describes the first print, so the trap is assuming the number of prints equals the number described. Hook: four prints, one dream, one year — 1848.",
+   "id": 1
+  },
+  {
+   "z": 1,
+   "q": "In Sorrieu's first print, what does the female figure of Liberty carry?",
+   "o": [
+    "A broken chain and a red cap",
+    "The torch of Enlightenment and the Charter of the Rights of Man",
+    "A sword wound with an olive branch",
+    "A blindfold and a pair of weighing scales"
+   ],
+   "a": 1,
+   "n": [
+    "The red cap and the broken chain are named later in the chapter as the attributes of Liberty in French Revolutionary art — but not what she holds in this print.",
+    null,
+    "The sword and olive branch belong to Germania in Box 3: readiness to fight, willingness to make peace.",
+    "The blindfold and scales are the attributes of Justice, not Liberty."
+   ],
+   "w": "In Fig. 1 Liberty bears the torch of Enlightenment in one hand and the Charter of the Rights of Man in the other. Section 5 later lists the red cap and broken chain as Liberty's attributes and the blindfold and scales as Justice's, so all four options are genuine chapter items — only one answers <i>this</i> question. Read what the question asks: this print, this figure, these hands.",
+   "id": 2
+  },
+  {
+   "z": 1,
+   "q": "Which two peoples lead Sorrieu's procession, having already passed the statue of Liberty?",
+   "o": [
+    "France and Germany",
+    "The United States and Switzerland",
+    "England and Ireland",
+    "Austria and Russia"
+   ],
+   "a": 1,
+   "n": [
+    "France has 'just reached the statue' — close to the front, but not leading it.",
+    null,
+    "England and Ireland come well down the train, after Poland.",
+    "Austria is mid-procession and Russia is last of the peoples named."
+   ],
+   "w": "The United States and Switzerland lead the procession because, as the chapter says, by this time they were <i>already nation-states</i>. That is the logic of Sorrieu's whole arrangement: the further forward you march, the closer you are to being a nation-state. The order runs US and Switzerland, France, Germany, Austria, the Kingdom of the Two Sicilies, Lombardy, Poland, England, Ireland, Hungary, Russia.",
+   "id": 3
+  },
+  {
+   "z": 1,
+   "q": "Why is the black, red and gold flag carried by the German peoples in the 1848 print historically striking?",
+   "o": [
+    "It was the official flag of a united Germany by 1848",
+    "The German peoples did not yet exist as a united nation",
+    "It had been designed by Sorrieu himself",
+    "It was the flag of the Habsburg emperor"
+   ],
+   "a": 1,
+   "n": [
+    "There was no united Germany in 1848 to have an official flag; unification comes only in 1866-71.",
+    null,
+    "Sorrieu painted the flags; he did not invent them. They identify nations by flag and national costume.",
+    "The Habsburgs ruled Austria-Hungary, and the tricolour was the liberal-nationalists' flag, not the emperor's."
+   ],
+   "w": "At the time Sorrieu made the image, the German peoples were not yet a united nation — the flag is an expression of liberal hopes in 1848 to unify the numerous German-speaking principalities into a nation-state under a democratic constitution. Box 3 adds the sting: this tricolour was <i>banned by the Dukes of the German states</i>. A flag for a nation that does not exist yet is the whole point of the print.",
+   "id": 4
+  },
+  {
+   "z": 1,
+   "q": "In the print, Christ, saints and angels gaze down from the heavens. What has the artist used them to symbolise?",
+   "o": [
+    "The blessing of the Church on absolutist monarchy",
+    "Fraternity among the nations of the world",
+    "The divine right of kings",
+    "The Catholic revolt against Protestant rule"
+   ],
+   "a": 1,
+   "n": [
+    "The shattered symbols of absolutist institutions lie in the foreground — this print is against absolutism, not blessing it.",
+    null,
+    "Divine right is the absolutist claim Sorrieu's utopia is discarding.",
+    "The Catholic-Protestant division belongs to the Ireland passage in Section 4.3."
+   ],
+   "w": "The heavenly figures symbolise fraternity among the nations of the world. Pair the two halves of the image: on the earth in the foreground lie the shattered remains of the symbols of absolutist institutions, and in the sky sits fraternity — old order broken below, brotherhood above.",
+   "id": 5
+  },
+  {
+   "z": 1,
+   "q": "According to the chapter's glossary, 'utopian' means:",
+   "o": [
+    "A government or system of rule that has no restraints on the power exercised",
+    "A vision of a society so ideal that it is unlikely to actually exist",
+    "A direct vote in which people accept or reject a proposal",
+    "A system of ideas reflecting a particular social and political vision"
+   ],
+   "a": 1,
+   "n": [
+    "That is the definition of <i>absolutist</i> — historically, a monarchical government that was centralised, militarised and repressive.",
+    null,
+    "That is a <i>plebiscite</i>, the word introduced alongside Renan's essay.",
+    "That is <i>ideology</i>, the word introduced with the debate on women's rights in 1848."
+   ],
+   "w": "Utopian = a vision of a society so ideal that it is unlikely to actually exist. Note the hedge in the definition: 'unlikely to actually exist', not 'impossible'. All four options are real glossary entries from this chapter, and examiners set them against each other, so learn the four as a set: absolutist, utopian, plebiscite, ideology.",
+   "id": 6
+  },
+  {
+   "z": 1,
+   "q": "In his 1882 Sorbonne lecture, what did Ernst Renan criticise as the basis of a nation?",
+   "o": [
+    "A heroic past and common glories",
+    "The idea that a nation is formed by a common language, race, religion or territory",
+    "Large-scale solidarity",
+    "The consent of the inhabitants of a province"
+   ],
+   "a": 1,
+   "n": [
+    "A heroic past, great men and glory are exactly what Renan accepts — he calls them the social capital of a national idea.",
+    null,
+    "Renan endorses this: a nation, he says, is a large-scale solidarity.",
+    "He insists on it — if anyone has the right to be consulted, it is the inhabitant."
+   ],
+   "w": "Renan criticises the notion, suggested by others, that a nation is formed by a common language, race, religion or territory; for him it is the culmination of a long past of endeavours, sacrifice and devotion, and its existence is a daily plebiscite. The trap is that three of these options are his own positive claims. Hook: Renan rejects the <i>inherited</i> markers and keeps the <i>chosen</i> ones.",
+   "id": 7
+  },
+  {
+   "z": 1,
+   "q": "Which statement describes a <i>nation-state</i> rather than the modern state in general?",
+   "o": [
+    "A centralised power exercises sovereign control over a clearly defined territory",
+    "The majority of its citizens, and not only its rulers, develop a sense of common identity and shared history",
+    "It is ruled by a monarch with no restraints on the power exercised",
+    "It is a multi-national dynastic empire held together by allegiance to an emperor"
+   ],
+   "a": 1,
+   "n": [
+    "That is the chapter's definition of a <i>modern</i> state, which had been developing in Europe over a long period of time.",
+    null,
+    "That is absolutism, the thing nationalism displaced.",
+    "That is the Habsburg-style empire the nation-state replaced."
+   ],
+   "w": "The chapter draws a careful line: the modern state means centralised sovereign power over a defined territory, while the nation-state adds that the <i>majority of citizens</i>, not only the rulers, share a sense of common identity and history. It also warns that this commonness did not exist from time immemorial — it was forged through struggles and the actions of leaders and common people. That last line is the standard answer to 'was the nation natural?'",
+   "id": 8
+  },
+  {
+   "z": 2,
+   "q": "The first clear expression of nationalism came with:",
+   "o": [
+    "The Vienna Peace Settlement of 1815",
+    "The French Revolution of 1789",
+    "The Napoleonic Code of 1804",
+    "The revolutions of 1848"
+   ],
+   "a": 1,
+   "n": [
+    "1815 is the conservative reaction that tried to undo the Revolution's changes.",
+    null,
+    "1804 is the Civil Code — a consequence of the Revolution, not its first expression.",
+    "1848 is the high point of liberal-nationalist revolution, decades later."
+   ],
+   "w": "Nationalism's first clear expression came with the French Revolution in 1789. Keep the four dates in the right slots: 1789 revolution, 1804 Napoleonic Code, 1815 Vienna, 1848 revolutions of the liberals. In 1789 France was already a full-fledged territorial state under an absolute monarch — the Revolution changed who the nation belonged to, not its borders.",
+   "id": 9
+  },
+  {
+   "z": 2,
+   "q": "In the vocabulary of the French revolutionaries, <i>la patrie</i> and <i>le citoyen</i> meant:",
+   "o": [
+    "The citizen and the fatherland, in that order",
+    "The fatherland and the citizen, in that order",
+    "The parliament and the voter",
+    "The constitution and the subject"
+   ],
+   "a": 1,
+   "n": [
+    "Right pair, wrong order — <i>patrie</i> is the fatherland, <i>citoyen</i> the citizen.",
+    null,
+    "The elected body was the National Assembly; these two terms are about belonging, not institutions.",
+    "The revolutionaries pointedly replaced 'subject' with 'citizen'; that is the whole shift."
+   ],
+   "w": "<i>La patrie</i> is the fatherland and <i>le citoyen</i> the citizen; together they emphasised the notion of a united community enjoying equal rights under a constitution. Hook: patrie sounds like 'patriot', citoyen like 'citizen'. This pair is the clearest statement in the chapter that the nation now meant the people, not the crown.",
+   "id": 10
+  },
+  {
+   "z": 2,
+   "q": "What happened to the Estates General under the French revolutionaries?",
+   "o": [
+    "It was abolished and replaced by the Jacobin clubs",
+    "It was elected by the body of active citizens and renamed the National Assembly",
+    "It was renamed the Frankfurt parliament",
+    "It was retained unchanged as a check on the monarchy"
+   ],
+   "a": 1,
+   "n": [
+    "Jacobin clubs were set up by students and educated middle classes across Europe, not in place of the Estates General.",
+    null,
+    "The Frankfurt parliament is the all-German assembly of 1848, a different country and half a century later.",
+    "It was not left unchanged — both how it was chosen and what it was called changed."
+   ],
+   "w": "The Estates General was elected by the body of active citizens and renamed the National Assembly. Note 'active citizens': the franchise was still restricted, which is why Section 2.2 can later say equality before the law did not mean universal suffrage. Renaming an assembly is a small act that carries the whole claim that sovereignty had passed to the people.",
+   "id": 11
+  },
+  {
+   "z": 2,
+   "q": "Which of the following was <b>not</b> among the measures the French revolutionaries introduced to build a collective identity?",
+   "o": [
+    "A new tricolour flag to replace the royal standard",
+    "A uniform system of weights and measures",
+    "The right to vote for all adult men and women",
+    "New hymns, oaths and commemorated martyrs"
+   ],
+   "a": 2,
+   "n": [
+    "The tricolour did replace the former royal standard — it is on the list.",
+    "It is on the list, alongside the abolition of internal customs duties and dues.",
+    null,
+    "Hymns composed, oaths taken and martyrs commemorated, all in the name of the nation — all on the list."
+   ],
+   "w": "Votes for all adults were never part of it: the right to vote and to get elected was granted exclusively to property-owning men, and only briefly under the Jacobins did all adult <i>males</i> enjoy suffrage. Everything else listed is in the chapter's roll of measures — flag, National Assembly, hymns and oaths, centralised administration, uniform laws, abolition of internal customs duties, uniform weights and measures, and French as the common language. The trap is that 'collective identity' sounds like it should include everyone.",
+   "id": 12
+  },
+  {
+   "z": 2,
+   "q": "What did the revolutionaries decide about language?",
+   "o": [
+    "Regional dialects were discouraged and Parisian French became the common language",
+    "All regional dialects were given equal official status",
+    "Latin was retained for administration",
+    "German was permitted in the eastern provinces"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "The opposite: uniformity was the goal, and dialects were discouraged.",
+    "Latin does not appear here; the point was a modern common tongue.",
+    "German-language questions belong to Herder and the Grimms in Section 3.1, not to revolutionary France."
+   ],
+   "w": "Regional dialects were discouraged and French, as it was spoken and written in Paris, became the common language of the nation. Notice how this cuts against the later Romantic argument that the nation lives in local folk culture — France standardised from the capital downward, while Herder looked for the nation among <i>das volk</i>. The chapter contains both models, and comparison questions love that tension.",
+   "id": 13
+  },
+  {
+   "z": 2,
+   "q": "What did the revolutionaries declare to be the mission and destiny of the French nation?",
+   "o": [
+    "To defend French borders against all invaders",
+    "To liberate the peoples of Europe from despotism",
+    "To restore the Bourbon monarchy in Spain",
+    "To build a French empire in the Balkans"
+   ],
+   "a": 1,
+   "n": [
+    "Defence is not the claim; the claim was outward and missionary.",
+    null,
+    "The Bourbons were restored in 1815 by the Congress of Vienna, against everything the revolutionaries wanted.",
+    "The Balkans enter the chapter only in Section 6, after 1871."
+   ],
+   "w": "The revolutionaries declared it was the mission and destiny of the French nation to liberate the peoples of Europe from despotism — in other words, to help other peoples of Europe to become nations. This is the hinge that turns a French event into a European one, and it explains both the Jacobin clubs abroad and, later, the hostility when French armies arrived as rulers rather than liberators.",
+   "id": 14
+  },
+  {
+   "z": 2,
+   "q": "Who set up the Jacobin clubs that appeared in the cities of Europe?",
+   "o": [
+    "Napoleon's army officers",
+    "Students and other members of the educated middle classes",
+    "Landed aristocrats fearing revolution",
+    "Catholic clergy in Poland"
+   ],
+   "a": 1,
+   "n": [
+    "The clubs came first; their activities and campaigns prepared the way for the French armies.",
+    null,
+    "The aristocracy is the class whose privileges these ideas threatened.",
+    "The Polish clergy used language as a weapon of resistance after 1831 — a different episode entirely."
+   ],
+   "w": "When news of events in France reached the cities of Europe, students and other members of the educated middle classes began setting up Jacobin clubs. Their activities prepared the way for the French armies which moved into Holland, Belgium, Switzerland and much of Italy in the 1790s. Keep the sequence: clubs, then armies, then the revolutionary wars carried nationalism abroad.",
+   "id": 15
+  },
+  {
+   "z": 2,
+   "q": "The German almanac of 1798 (Fig. 2) was designed by Andreas Rebmann, who lived in:",
+   "o": [
+    "Kassel",
+    "Mainz",
+    "Frankfurt",
+    "Zweibrücken"
+   ],
+   "a": 1,
+   "n": [
+    "Kassel is the German province whose fortress stands for the bastion of despotic rule in the image.",
+    null,
+    "Frankfurt appears in the chapter for the <i>elle</i> measure and the 1848 parliament, not for Rebmann.",
+    "Zweibrücken is the town in Fig. 4, occupied by the French armies."
+   ],
+   "w": "Rebmann, a journalist and a member of a German Jacobin group, lived in the city of Mainz. His almanac cover puts the storming of the Bastille next to a fortress representing despotic rule in the German province of Kassel, with the slogan 'The people must seize their own freedom!' Kassel is in the picture; Mainz is where the man lived — that is the distinction the question is testing.",
+   "id": 16
+  },
+  {
+   "z": 2,
+   "q": "The Civil Code of 1804, usually known as the Napoleonic Code, did all of the following <b>except</b>:",
+   "o": [
+    "Do away with all privileges based on birth",
+    "Establish equality before the law",
+    "Secure the right to property",
+    "Grant universal adult suffrage"
+   ],
+   "a": 3,
+   "n": [
+    "It abolished privileges based on birth — one of its three headline achievements.",
+    "Equality before the law is exactly what it established.",
+    "It secured the right to property, which nineteenth-century liberals treated as inviolable.",
+    null
+   ],
+   "w": "The Code did three things: abolished privileges based on birth, established equality before the law, and secured the right to property. On the franchise it went the other way — it returned to limited suffrage and reduced women to the status of a minor, subject to the authority of fathers and husbands. Learn the Code as 'equality of a certain kind': equal before the law, unequal at the ballot box and inside the family.",
+   "id": 17
+  },
+  {
+   "z": 2,
+   "q": "Which reforms did Napoleon carry into the Dutch Republic, Switzerland, Italy and Germany?",
+   "o": [
+    "Universal male suffrage and elected parliaments",
+    "Simplified administrative divisions, abolition of the feudal system, and freedom from serfdom and manorial dues",
+    "The zollverein and a single German currency",
+    "Compulsory schooling in French"
+   ],
+   "a": 1,
+   "n": [
+    "Napoleon had, through a return to monarchy, destroyed democracy in France; elected parliaments were not his export.",
+    null,
+    "The zollverein was formed in 1834 at the initiative of Prussia, long after Napoleon.",
+    "Language policy of that kind belongs to revolutionary France at home, and to Russia in Poland."
+   ],
+   "w": "In the territories under French control Napoleon simplified administrative divisions, abolished the feudal system, and freed peasants from serfdom and manorial dues; in the towns guild restrictions were removed and transport and communication improved. The chapter's balance is deliberate: he destroyed democracy in France while making the administration more rational and efficient abroad. That double-edged verdict is the answer to any 'was Napoleon a liberator?' question.",
+   "id": 18
+  },
+  {
+   "z": 2,
+   "q": "Which group in particular welcomed uniform laws, standardised weights and measures and a common national currency?",
+   "o": [
+    "The landed aristocracy",
+    "Businessmen and small-scale producers of goods",
+    "Serfs in Eastern Europe",
+    "The Catholic clergy"
+   ],
+   "a": 1,
+   "n": [
+    "The aristocracy's privileges rested on birth and land, which these reforms undercut.",
+    null,
+    "Serfs gained freedom from serfdom and manorial dues, but the currency argument is not attributed to them.",
+    "The clergy appear as losers of clerical privileges under liberalism."
+   ],
+   "w": "Businessmen and small-scale producers began to realise that uniform laws, standardised weights and measures and a common national currency would facilitate the movement and exchange of goods and capital from one region to another. This is the seed of the economic nationalism that later produces the zollverein — the same argument, made in 1834 with numbers attached.",
+   "id": 19
+  },
+  {
+   "z": 2,
+   "q": "In which of these places were the French armies initially welcomed as harbingers of liberty?",
+   "o": [
+    "Holland and Switzerland, and cities like Brussels, Mainz, Milan and Warsaw",
+    "Vienna and Berlin",
+    "Naples and Palermo",
+    "London and Dublin"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "Vienna is the seat of Metternich's conservative order; neither city is in the chapter's welcome list.",
+    "The Kingdom of the Two Sicilies appears in Sorrieu's procession and in Garibaldi's march, not here.",
+    "Britain fought Napoleon and appears in the chapter as one of the four powers at Vienna."
+   ],
+   "w": "Initially, in many places such as Holland and Switzerland, as well as in certain cities like Brussels, Mainz, Milan and Warsaw, the French armies were welcomed as harbingers of liberty. Note the hedge — 'initially, in many places' — because the reactions of local populations were <i>mixed</i>. Fig. 4 shows the other side: French soldiers in Zweibrücken portrayed as oppressors, with a sarcastic inscription about the 'model of humanity'.",
+   "id": 20
+  },
+  {
+   "z": 2,
+   "q": "Why did the initial enthusiasm for French rule turn to hostility?",
+   "o": [
+    "Because the feudal system was restored",
+    "Because increased taxation, censorship and forced conscription outweighed the administrative gains",
+    "Because the Napoleonic Code was withdrawn",
+    "Because French armies refused to enter the German states"
+   ],
+   "a": 1,
+   "n": [
+    "Napoleon abolished the feudal system in the conquered territories; he did not restore it.",
+    null,
+    "The Code was exported to the regions under French control, not withdrawn.",
+    "French armies moved into Holland, Belgium, Switzerland and much of Italy in the 1790s."
+   ],
+   "w": "It became clear that the new administrative arrangements did not go hand in hand with political freedom: increased taxation, censorship and forced conscription into the French armies all seemed to outweigh the advantages of the administrative changes. The exam-friendly formula is one line long — better administration, no political freedom. Fig. 5 caps the story with Napoleon drawn as a postman losing letters named after the territories he lost after Leipzig in 1813.",
+   "id": 21
+  },
+  {
+   "z": 2,
+   "q": "Fig. 5 shows Napoleon as a postman returning to France after which defeat?",
+   "o": [
+    "Waterloo",
+    "Leipzig, in 1813",
+    "Austerlitz",
+    "The Franco-Prussian war"
+   ],
+   "a": 1,
+   "n": [
+    "Waterloo is not named anywhere in this chapter — do not import it.",
+    null,
+    "Austerlitz does not appear in this chapter either.",
+    "The Franco-Prussian war belongs to 1871 and Bismarck, not Napoleon Bonaparte."
+   ],
+   "w": "The caricature represents Napoleon as a postman on his way back to France after he lost the battle of Leipzig in 1813, each letter dropping out of his bag bearing the name of a territory he lost. The chapter names exactly one Napoleonic battle, so if a question offers you a famous alternative, it is testing whether you answer from this text or from general memory.",
+   "id": 22
+  },
+  {
+   "z": 2,
+   "q": "According to the chapter's date list, what happened in 1797?",
+   "o": [
+    "Napoleon invades Italy and the Napoleonic wars begin",
+    "Napoleon falls and the Vienna settlement is drawn up",
+    "The Greek struggle for independence begins",
+    "The zollverein is formed"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "That is 1814-1815 — fall of Napoleon and the Vienna Peace Settlement.",
+    "That is 1821.",
+    "That is 1834, at the initiative of Prussia."
+   ],
+   "w": "1797: Napoleon invades Italy and the Napoleonic wars begin. The chapter's date box is a gift — seven entries, and every one is examinable: 1797, 1814-15, 1821, 1848, 1859-70 (Italy), 1866-71 (Germany), 1905. Learn the box as a ladder and half your date questions answer themselves.",
+   "id": 23
+  },
+  {
+   "z": 3,
+   "q": "If you looked at a map of mid-eighteenth-century Europe, what would you find?",
+   "o": [
+    "A continent already divided into nation-states",
+    "No 'nation-states' as we know them today",
+    "A single Habsburg empire covering the whole continent",
+    "Germany and Italy already unified"
+   ],
+   "a": 1,
+   "n": [
+    "Only the United States and Switzerland are described as nation-states by 1848, decades later.",
+    null,
+    "The Habsburg Empire was large but ruled Austria-Hungary, not the continent.",
+    "Germany and Italy were still divided into kingdoms, duchies and cantons."
+   ],
+   "w": "The chapter opens Section 2 with exactly this: on a mid-eighteenth-century map there were no nation-states as we know them today. What we call Germany, Italy and Switzerland were divided into kingdoms, duchies and cantons whose rulers had their own autonomous territories. Fix that starting line and every later unification makes sense as an arrival, not a restoration.",
+   "id": 24
+  },
+  {
+   "z": 3,
+   "q": "Which region is listed as one of the Alpine regions of the Habsburg Empire?",
+   "o": [
+    "Bohemia",
+    "The Sudetenland",
+    "Lombardy",
+    "Galicia"
+   ],
+   "a": 1,
+   "n": [
+    "Bohemia is mentioned immediately after the Alpine regions — 'as well as Bohemia' — so it is deliberately outside that group.",
+    null,
+    "Lombardy is one of the Italian-speaking provinces, along with Venetia.",
+    "Galicia is the region where the aristocracy spoke Polish."
+   ],
+   "w": "The Alpine regions are given as the Tyrol, Austria and the Sudetenland; Bohemia is then added separately with 'as well as'. That tiny phrase is the trap, because Bohemia is the region whose aristocracy was predominantly German-speaking and so feels like it belongs. Read the list boundaries, not just the names.",
+   "id": 25
+  },
+  {
+   "z": 3,
+   "q": "In Hungary, what did half the population speak?",
+   "o": [
+    "German",
+    "Magyar",
+    "Polish",
+    "Italian"
+   ],
+   "a": 1,
+   "n": [
+    "German-speaking aristocracy is the Bohemian detail.",
+    null,
+    "Polish was spoken by the aristocracy in Galicia.",
+    "Italian was spoken in Lombardy and Venetia."
+   ],
+   "w": "In Hungary half of the population spoke Magyar while the other half spoke a variety of dialects. Keep the three dominant-language pockets straight: German-speaking aristocracy in Bohemia, Italian in Lombardy and Venetia, Polish among the Galician aristocracy, and Magyar for half of Hungary. The point of the list is that the empire was a patchwork, which is why 1848 saw Magyars demanding a nation-state of their own.",
+   "id": 26
+  },
+  {
+   "z": 3,
+   "q": "Where did the Roumans live within the Habsburg Empire?",
+   "o": [
+    "In Carniola, to the north",
+    "To the east, in Transylvania",
+    "To the south, along the Adriatic",
+    "In Galicia"
+   ],
+   "a": 1,
+   "n": [
+    "Carniola is where the Slovenes lived, and the Bohemians and Slovaks were to the north.",
+    null,
+    "The Croats were to the south.",
+    "Galicia is named for its Polish-speaking aristocracy, not for the Roumans."
+   ],
+   "w": "The subject peasant peoples are listed by direction: Bohemians and Slovaks to the north, Slovenes in Carniola, Croats to the south, and Roumans to the east in Transylvania. Learn them as a compass rose — north, Carniola, south, east — because the chapter itself gives them that way and it is the fastest way to keep four unfamiliar names apart.",
+   "id": 27
+  },
+  {
+   "z": 3,
+   "q": "What was the only tie binding the diverse peoples of the Habsburg Empire together?",
+   "o": [
+    "A common language",
+    "A common allegiance to the emperor",
+    "A shared Catholic faith",
+    "A customs union"
+   ],
+   "a": 1,
+   "n": [
+    "They often spoke different languages and belonged to different ethnic groups — the opposite of a common tongue.",
+    null,
+    "Religion is not offered as the binding tie here; the Catholic-Protestant split appears in the Irish passage.",
+    "The customs union is the German zollverein of 1834, and it bound trade, not an empire."
+   ],
+   "w": "Such differences did not easily promote a sense of political unity; the only tie binding these diverse groups together was a common allegiance to the emperor. That single sentence is the answer to 'why was the Habsburg Empire not a nation-state?' — loyalty ran upward to a person, not sideways to a shared identity.",
+   "id": 28
+  },
+  {
+   "z": 3,
+   "q": "What language did the landed aristocracy of the continent use for diplomacy and in high society?",
+   "o": [
+    "Latin",
+    "French",
+    "German",
+    "Italian"
+   ],
+   "a": 1,
+   "n": [
+    "Latin is not mentioned as the aristocracy's language in this chapter.",
+    null,
+    "German mattered in Bohemia and in the Grimms' project, but not as the language of aristocratic diplomacy.",
+    "Cavour, an Italian aristocrat, spoke French better than Italian — which proves the rule rather than breaking it."
+   ],
+   "w": "The aristocracy spoke French for purposes of diplomacy and in high society, and their families were often connected by ties of marriage. This is how a class could be united 'across regional divisions' while nations were not: the elite had a common culture, and the nation-state idea came instead from the educated middle classes. Cavour speaking French better than Italian in Section 4.2 is the same fact seen up close.",
+   "id": 29
+  },
+  {
+   "z": 3,
+   "q": "Where was the pattern of landholding characterised by vast estates cultivated by serfs?",
+   "o": [
+    "To the west of Europe",
+    "In Eastern and Central Europe",
+    "In Britain and Ireland",
+    "In the Italian states only"
+   ],
+   "a": 1,
+   "n": [
+    "To the west, the bulk of the land was farmed by tenants and small owners.",
+    null,
+    "Britain appears in this chapter for its parliament and Acts of Union, not for serfdom.",
+    "Serfdom is described as a regional pattern of the east and centre, not an Italian one."
+   ],
+   "w": "To the west the bulk of the land was farmed by tenants and small owners, while in Eastern and Central Europe landholding meant vast estates cultivated by serfs. That east-west split pays off twice more: industrialisation reaching the east late, and serfdom and bonded labour being abolished in the Habsburg dominions and Russia only after 1848.",
+   "id": 30
+  },
+  {
+   "z": 3,
+   "q": "When did industrialisation begin in England, and when in France and parts of the German states?",
+   "o": [
+    "Second half of the eighteenth century in England; during the nineteenth century in France and the German states",
+    "During the nineteenth century in England; in the eighteenth century in France",
+    "Both began in the second half of the eighteenth century",
+    "Both began after 1848"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "This inverts the chapter: England was the earlier industrialiser, which is why cheap machine-made English goods later undercut continental producers.",
+    "The chapter is explicit that France and parts of the German states industrialised only in the nineteenth century.",
+    "England was already industrialising in the second half of the eighteenth century."
+   ],
+   "w": "Industrialisation began in England in the second half of the eighteenth century, but in France and parts of the German states only during the nineteenth. That gap is the engine of Section 3.2: small producers in continental towns faced stiff competition from cheap machine-made goods from England, where industrialisation was more advanced. One date pair explains the hunger of the 1830s.",
+   "id": 31
+  },
+  {
+   "z": 3,
+   "q": "Among which class did ideas of national unity, following the abolition of aristocratic privileges, gain popularity?",
+   "o": [
+    "The landed aristocracy",
+    "The educated, liberal middle classes",
+    "The serfs of Eastern Europe",
+    "The Catholic clergy"
+   ],
+   "a": 1,
+   "n": [
+    "Aristocratic privilege was the thing to be abolished; this class had little to gain.",
+    null,
+    "Peasants and serfs were the majority of the population but not the carriers of this idea — in Italy the peasant masses had not even heard of 'Italia'.",
+    "Liberalism stood for the end of clerical privileges."
+   ],
+   "w": "It was among the educated, liberal middle classes that ideas of national unity following the abolition of aristocratic privileges gained popularity. In Central and Eastern Europe these groups were smaller in number till the late nineteenth century, which is exactly why nationalism arrived there later and more explosively. Wherever the chapter names revolutionaries — professors, school-teachers, clerks, commercial classes — this is the class it means.",
+   "id": 32
+  },
+  {
+   "z": 4,
+   "q": "The term 'liberalism' derives from the Latin root <i>liber</i>, meaning:",
+   "o": [
+    "Book",
+    "Free",
+    "Law",
+    "People"
+   ],
+   "a": 1,
+   "n": [
+    "<i>Liber</i> can mean book in Latin, which is why this option tempts — but the chapter gives only one meaning.",
+    null,
+    "Law is not the root offered here; liberalism's legal demand was equality before the law.",
+    "'People' would give you populism, not liberalism."
+   ],
+   "w": "The chapter states plainly that 'liberalism' derives from the Latin root <i>liber</i>, meaning free. For the new middle classes it stood for freedom for the individual and equality of all before the law. Anchor the etymology and the two-part definition together — that pairing answers the most common one-mark question in this section.",
+   "id": 33
+  },
+  {
+   "z": 4,
+   "q": "Politically, what did liberalism stand for after the French Revolution?",
+   "o": [
+    "The end of autocracy and clerical privileges, a constitution and representative government through parliament",
+    "The restoration of monarchy and Church privilege",
+    "Government by a landed assembly of nobles",
+    "Direct rule by workers' associations"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "That is the conservative programme of 1815, which liberals opposed.",
+    "The aristocracy was numerically small and its privileges were what liberals wanted abolished.",
+    "Workers' and artisans' demands are precisely what the middle-class liberals in Frankfurt resisted in 1848."
+   ],
+   "w": "Since the French Revolution, liberalism stood for the end of autocracy and clerical privileges, a constitution and representative government through parliament, and it emphasised government by consent. Nineteenth-century liberals also stressed the inviolability of private property — the detail that separates them from the workers' movements they later fell out with in 1848.",
+   "id": 34
+  },
+  {
+   "z": 4,
+   "q": "In revolutionary France, the right to vote and to get elected was granted to:",
+   "o": [
+    "All adult men and women",
+    "All adult males",
+    "Property-owning men only",
+    "Members of the National Assembly only"
+   ],
+   "a": 2,
+   "n": [
+    "All women were excluded from political rights.",
+    "All adult males enjoyed suffrage only for a brief period under the Jacobins — the general rule was narrower.",
+    null,
+    "The Assembly was the body elected, not the electorate."
+   ],
+   "w": "Revolutionary France marked the first political experiment in liberal democracy, yet the right to vote and get elected was granted exclusively to property-owning men; men without property and all women were excluded. The chapter's careful line is that equality before the law did not necessarily stand for universal <b>suffrage</b> — the right to vote. Hold the exception alongside the rule: under the Jacobins, briefly, all adult males could vote.",
+   "id": 35
+  },
+  {
+   "z": 4,
+   "q": "What did the Napoleonic Code do to the position of women?",
+   "o": [
+    "Gave them the vote in local elections",
+    "Reduced them to the status of a minor, subject to the authority of fathers and husbands",
+    "Recognised them as equal citizens before the law",
+    "Allowed them to stand for the National Assembly"
+   ],
+   "a": 1,
+   "n": [
+    "No franchise for women appears anywhere in this chapter; they were still denied suffrage rights in 1848.",
+    null,
+    "The Code established equality before the law in general while doing the opposite for women — that is the contradiction being tested.",
+    "In 1848 women were admitted to the Frankfurt parliament only as observers in the visitors' gallery."
+   ],
+   "w": "The Napoleonic Code went back to limited suffrage and reduced women to the status of a minor, subject to the authority of fathers and husbands. Throughout the nineteenth and early twentieth centuries women and non-propertied men organised opposition movements demanding equal political rights. The Code is therefore both a liberal document and a patriarchal one, and questions on 'liberalism and women' usually hang on exactly that.",
+   "id": 36
+  },
+  {
+   "z": 4,
+   "q": "Napoleon's administrative measures created out of countless small German principalities a confederation of:",
+   "o": [
+    "11 states",
+    "30 states",
+    "39 states",
+    "91 states"
+   ],
+   "a": 2,
+   "n": [
+    "11 is the number of customs barriers a merchant crossed from Hamburg to Nuremberg in 1833.",
+    "'Over thirty' is the number of currencies the zollverein reduced to two.",
+    null,
+    "91 appears nowhere in the chapter."
+   ],
+   "w": "The confederation numbered 39 states, each with its own currency and its own weights and measures — and the Congress of Vienna deliberately left that confederation untouched in 1815. This is the number most often confused with the 11 customs barriers and the 'over thirty' currencies, so meet all three together: 39 states, 11 barriers, 30-plus currencies down to two.",
+   "id": 37
+  },
+  {
+   "z": 4,
+   "q": "A merchant travelling in 1833 from Hamburg to Nuremberg had to pass through how many customs barriers?",
+   "o": [
+    "5",
+    "11",
+    "39",
+    "54"
+   ],
+   "a": 1,
+   "n": [
+    "5 per cent was the customs duty paid at each barrier, not the number of barriers.",
+    null,
+    "39 is the number of states in the confederation.",
+    "54.7 cm is the <i>elle</i> of cloth bought in Frankfurt."
+   ],
+   "w": "Eleven customs barriers, with a duty of about 5 per cent at each one of them. The two numbers travel together in the same sentence and examiners split them apart, so store them as a pair: eleven gates, five per cent a gate. Note the hedge 'about 5 per cent' — the chapter does not claim a fixed rate.",
+   "id": 38
+  },
+  {
+   "z": 4,
+   "q": "An <i>elle</i> of textile material bought in Frankfurt would get you how much cloth?",
+   "o": [
+    "53.5 cm",
+    "54.7 cm",
+    "55.1 cm",
+    "65.6 cm"
+   ],
+   "a": 1,
+   "n": [
+    "53.5 cm is Freiburg — the shortest <i>elle</i> of the four.",
+    null,
+    "55.1 cm is Mainz, only a few millimetres from Frankfurt, which is why this pair is the classic trap.",
+    "65.6 cm is Nuremberg, the longest of the four."
+   ],
+   "w": "Frankfurt 54.7 cm, Mainz 55.1 cm, Nuremberg 65.6 cm, Freiburg 53.5 cm. The <i>elle</i> was the measure of cloth, and it stood for a different length in each region, so duties levied by weight or measurement involved time-consuming calculation. Hook for the order: <b>F</b>reiburg lowest, <b>F</b>rankfurt next, Mainz just above it, Nuremberg far out in front.",
+   "id": 39
+  },
+  {
+   "z": 4,
+   "q": "In which German city did an <i>elle</i> of cloth measure the longest?",
+   "o": [
+    "Frankfurt",
+    "Mainz",
+    "Nuremberg",
+    "Freiburg"
+   ],
+   "a": 2,
+   "n": [
+    "Frankfurt's <i>elle</i> was 54.7 cm.",
+    "Mainz was 55.1 cm — the longest of the three that cluster in the fifties, but not the longest overall.",
+    null,
+    "Freiburg's 53.5 cm was the shortest of the four."
+   ],
+   "w": "Nuremberg's <i>elle</i> was 65.6 cm, a full ten centimetres above the others. That gap is the chapter's evidence that a single market was impossible without standardisation — buy the same 'unit' in two cities and you get visibly different cloth. It is also why the merchant in the previous question was travelling <i>to</i> Nuremberg.",
+   "id": 40
+  },
+  {
+   "z": 4,
+   "q": "The customs union or <i>zollverein</i> was formed in 1834 at the initiative of:",
+   "o": [
+    "Austria",
+    "Prussia",
+    "Bavaria",
+    "The Congress of Vienna"
+   ],
+   "a": 1,
+   "n": [
+    "Austria is the power that was later excluded from the German Confederation in 1867 and defeated by Prussia in 1866.",
+    null,
+    "Bavaria appears on the map of German states but is not credited with the initiative.",
+    "Vienna in 1815 tried to undo change, not to build a common market."
+   ],
+   "w": "The zollverein was formed in 1834 at the initiative of Prussia and joined by most of the German states. Note how neatly this foreshadows Section 4.1 — Prussia leads the economy in 1834 and leads the unification from 1848 onward. Austria's absence from the customs union is the quiet beginning of its exclusion from Germany in 1867.",
+   "id": 41
+  },
+  {
+   "z": 4,
+   "q": "What did the zollverein do to the number of currencies in the German states?",
+   "o": [
+    "Reduced them from over thirty to two",
+    "Reduced them from 39 to 11",
+    "Increased them to allow regional trade",
+    "Replaced them all with a single currency at once"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "39 is the number of states and 11 the number of customs barriers; neither is a currency count.",
+    "The union abolished tariff barriers; it did not multiply currencies.",
+    "It got down to two, not one — a single currency comes only with the German Empire's modernised currency after 1871."
+   ],
+   "w": "The union abolished tariff barriers and reduced the number of currencies from over thirty to two. 'Two, not one' is the detail worth guarding, because the obvious guess is a single currency. The creation of a network of railways then further stimulated mobility, harnessing economic interests to national unification.",
+   "id": 42
+  },
+  {
+   "z": 4,
+   "q": "Friedrich List, who wrote in 1834 about the aim of the zollverein, was:",
+   "o": [
+    "A Prussian chief minister",
+    "Professor of Economics at the University of Tübingen",
+    "A journalist in Mainz",
+    "A member of the Frankfurt parliament"
+   ],
+   "a": 1,
+   "n": [
+    "That title belongs to Otto von Bismarck, and much later.",
+    null,
+    "The Mainz journalist is Andreas Rebmann of the 1798 almanac; the Silesian journalist is Wilhelm Wolff.",
+    "Carl Welcker is the Frankfurt parliament member quoted in Source C."
+   ],
+   "w": "List was Professor of Economics at the University of Tübingen in Germany. He wrote that the aim of the zollverein was to bind the Germans economically into a nation, and that a free economic system was the only means to engender national feeling. Keep the chapter's four quoted writers apart: List the economist, Wolff the journalist on Silesia, Welcker the Frankfurt liberal, Otto-Peters the feminist editor.",
+   "id": 43
+  },
+  {
+   "z": 4,
+   "q": "According to List, the zollverein would raise national sentiment through:",
+   "o": [
+    "A fusion of individual and provincial interests",
+    "A common language and religion",
+    "Military conscription",
+    "A written constitution"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "Common language and religion are the very things Renan rejected as making a nation.",
+    "Conscription appears in the chapter as a grievance against French rule.",
+    "A constitution was the liberals' political demand, not List's economic mechanism."
+   ],
+   "w": "List argued the union ought to awaken and raise national sentiment through a fusion of individual and provincial interests, strengthening the nation materially by protecting its interests externally while stimulating internal productivity. His logic runs economy first, feeling second — which is the opposite direction from the Romantics, who worked from folk culture toward the nation. Both routes are in this chapter, and comparing them is a favourite discussion question.",
+   "id": 44
+  },
+  {
+   "z": 5,
+   "q": "The chapter defines conservatism as a political philosophy that:",
+   "o": [
+    "Demanded a return to the society of pre-revolutionary days",
+    "Stressed tradition, established institutions and customs, and preferred gradual development to quick change",
+    "Called for government by consent through parliament",
+    "Sought the abolition of monarchy and clerical privilege"
+   ],
+   "a": 1,
+   "n": [
+    "Most conservatives did <i>not</i> propose a return to pre-revolutionary society — that is the sentence right after the definition.",
+    null,
+    "Government by consent is liberalism's political demand.",
+    "Abolishing monarchy and clerical privilege is what liberals and revolutionaries wanted."
+   ],
+   "w": "Conservatism stressed the importance of tradition, established institutions and customs, and preferred gradual development to quick change. Conservatives wanted the monarchy, the Church, social hierarchies, property and the family preserved — but they had learnt from Napoleon that modernisation could strengthen traditional institutions. A modern army, an efficient bureaucracy, a dynamic economy and even the abolition of feudalism and serfdom could make an autocratic monarchy stronger, which is the paradox at the heart of the section.",
+   "id": 45
+  },
+  {
+   "z": 5,
+   "q": "Which four powers met at Vienna in 1815 to draw up a settlement for Europe?",
+   "o": [
+    "Britain, Russia, Prussia and Austria",
+    "France, Russia, Prussia and Austria",
+    "Britain, France, Spain and Austria",
+    "Prussia, Austria, Italy and Russia"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "France is the defeated power here; it lost the territories it had annexed under Napoleon.",
+    "Spain does not appear at the Congress; the Bourbon kings of Spain turn up later, dominating southern Italy.",
+    "There was no Italy in 1815 to send a delegation — that is the whole problem the chapter is describing."
+   ],
+   "w": "Britain, Russia, Prussia and Austria — the powers who had collectively defeated Napoleon — met at Vienna, in a congress hosted by the Austrian Chancellor Duke Metternich. The absence of France from the list of hosts and of Italy and Germany from the room is the point: settlements were made <i>about</i> peoples rather than by them.",
+   "id": 46
+  },
+  {
+   "z": 5,
+   "q": "Who hosted the Congress of Vienna?",
+   "o": [
+    "Friedrich Wilhelm IV of Prussia",
+    "The Austrian Chancellor Duke Metternich",
+    "Louis Philippe of France",
+    "Otto von Bismarck"
+   ],
+   "a": 1,
+   "n": [
+    "Friedrich Wilhelm IV is the Prussian king who rejected the crown offered by the Frankfurt parliament in 1848.",
+    null,
+    "Louis Philippe was installed as constitutional monarch in France in 1830 and fled in 1848.",
+    "Bismarck was the Prussian chief minister who unified Germany half a century later."
+   ],
+   "w": "The Congress was hosted by the Austrian Chancellor Duke Metternich, the same man who called Mazzini 'the most dangerous enemy of our social order' and who remarked that when France sneezes, the rest of Europe catches cold. Metternich is the chapter's face of the conservative order — if a question asks who feared the revolutionaries, the answer usually wears his name.",
+   "id": 47
+  },
+  {
+   "z": 5,
+   "q": "Which dynasty, deposed during the French Revolution, was restored to power by the Treaty of Vienna of 1815?",
+   "o": [
+    "The Habsburgs",
+    "The Bourbons",
+    "The Hohenzollerns",
+    "The Romanovs"
+   ],
+   "a": 1,
+   "n": [
+    "The Habsburgs already ruled Austria-Hungary and were given control of northern Italy by this settlement.",
+    null,
+    "The Prussian royal house was not deposed by the French Revolution.",
+    "The Russian dynasty is not named in this chapter; Russia was simply given part of Poland."
+   ],
+   "w": "The Bourbon dynasty, deposed during the French Revolution, was restored to power, and France lost the territories it had annexed under Napoleon. These are the same Bourbon kings overthrown again in the July Revolution of 1830, when liberal revolutionaries installed Louis Philippe. Bourbons appear a third time as the kings of Spain dominating southern Italy — three appearances, three different places.",
+   "id": 48
+  },
+  {
+   "z": 5,
+   "q": "Which of these arrangements was made at Vienna to prevent future French expansion?",
+   "o": [
+    "The kingdom of the Netherlands, including Belgium, was set up in the north",
+    "Belgium was made an independent republic",
+    "Genoa was given to France",
+    "The Rhineland was made a neutral zone"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "Belgium broke away only in 1830, after the July Revolution sparked an uprising in Brussels.",
+    "Genoa was added to Piedmont in the south, not given to France.",
+    "The Rhineland appears only in the caption of Fig. 5, as territory Napoleon lost."
+   ],
+   "w": "A series of states was set up on the boundaries of France: the kingdom of the Netherlands including Belgium in the north, and Genoa added to Piedmont in the south. Piedmont matters far beyond 1815 — as Sardinia-Piedmont it becomes the state that unifies Italy. The Congress built a barrier against France and accidentally built the base for Italian unification.",
+   "id": 49
+  },
+  {
+   "z": 5,
+   "q": "What did the Vienna settlement do with the German confederation of 39 states?",
+   "o": [
+    "Dissolved it into independent kingdoms",
+    "Left it untouched",
+    "Merged it into the Austrian Empire",
+    "Replaced it with a customs union"
+   ],
+   "a": 1,
+   "n": [
+    "It was not dissolved; the settlement's aim was to undo French change, and this was one French creation it kept.",
+    null,
+    "Austria was given control of northern Italy, not of the confederation.",
+    "The customs union came in 1834, at Prussia's initiative, and was economic rather than constitutional."
+   ],
+   "w": "The German confederation of 39 states that had been set up by Napoleon was left untouched. It is an odd survival in a treaty designed to undo Napoleon's work, and it is the framework inside which the zollverein, the 1848 Frankfurt attempt and finally Prussian unification all happen. Remember it as the one Napoleonic thing the conservatives kept.",
+   "id": 50
+  },
+  {
+   "z": 5,
+   "q": "In the east, the Vienna settlement gave:",
+   "o": [
+    "Part of Poland to Russia and a portion of Saxony to Prussia",
+    "Part of Poland to Prussia and Saxony to Austria",
+    "All of Poland to Austria",
+    "Saxony to Russia and Poland to Britain"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "The pairing is reversed — Russia took part of Poland, Prussia took a portion of Saxony.",
+    "Poland had already been partitioned at the end of the eighteenth century by Russia, Prussia and Austria together.",
+    "Britain gained nothing in eastern Europe in this chapter's account."
+   ],
+   "w": "Russia was given part of Poland while Prussia was given a portion of Saxony, the main intention being to restore the monarchies overthrown by Napoleon and create a new conservative order. Hold this next to Section 3.1: Russian rule over Poland is what turns the Polish language, the polonaise and the clergy into instruments of national resistance after 1831.",
+   "id": 51
+  },
+  {
+   "z": 5,
+   "q": "How did the conservative regimes set up in 1815 deal with criticism?",
+   "o": [
+    "They allowed a free press but restricted assembly",
+    "They imposed censorship laws controlling newspapers, books, plays and songs",
+    "They tolerated dissent while banning political parties",
+    "They granted constitutions to appease liberals"
+   ],
+   "a": 1,
+   "n": [
+    "Freedom of the press was the liberal-nationalists' major demand precisely because it did not exist.",
+    null,
+    "These regimes did not tolerate criticism and dissent — the chapter says so directly.",
+    "Constitutional concessions came only after 1848, when monarchs realised repression alone would not end the cycles of revolution."
+   ],
+   "w": "Most of them imposed censorship laws to control what was said in newspapers, books, plays and songs, and sought to curb activities questioning the legitimacy of autocratic governments. Fig. 6, 'The Club of Thinkers' of about 1820, makes the joke visible: muzzles are handed to members on entry, and the meeting's most important question is how long thinking will be allowed. The memory of the French Revolution nonetheless continued to inspire liberals.",
+   "id": 52
+  },
+  {
+   "z": 5,
+   "q": "Which issue did the liberal-nationalists who criticised the new conservative order take up as a major cause?",
+   "o": [
+    "Freedom of the press",
+    "Universal suffrage for women",
+    "Abolition of the zollverein",
+    "Free trade with Britain"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "Women's political rights were raised in 1848 and remained controversial even within the liberal movement.",
+    "Liberals supported the free movement of goods; the zollverein was a step they welcomed.",
+    "British trade appears only as competition that hurt continental producers in the 1830s."
+   ],
+   "w": "One of the major issues taken up by the liberal-nationalists was freedom of the press. It follows directly from censorship being the conservative regimes' main instrument, and it reappears in Box 1, where the Grimm brothers become active in liberal politics 'especially the movement for freedom of the press'. Two separated passages, one demand.",
+   "id": 53
+  },
+  {
+   "z": 6,
+   "q": "What did it mean to be a revolutionary in the years after 1815?",
+   "o": [
+    "To support the Vienna settlement",
+    "To oppose the monarchical forms established after the Vienna Congress and fight for liberty and freedom",
+    "To demand the return of Napoleon",
+    "To reject the idea of the nation-state"
+   ],
+   "a": 1,
+   "n": [
+    "Opposing that settlement is precisely what defined a revolutionary.",
+    null,
+    "Napoleon's return is not part of the chapter's account of the secret societies.",
+    "Most of these revolutionaries saw the creation of nation-states as a necessary part of the struggle for freedom."
+   ],
+   "w": "To be revolutionary at this time meant a commitment to oppose monarchical forms established after the Vienna Congress and to fight for liberty and freedom. The fear of repression drove many liberal-nationalists underground, and secret societies sprang up in many European states to train revolutionaries and spread their ideas. Underground is a consequence of censorship — the two sections are cause and effect.",
+   "id": 54
+  },
+  {
+   "z": 6,
+   "q": "Giuseppe Mazzini was born in:",
+   "o": [
+    "Genoa, in 1805",
+    "Piedmont, in 1807",
+    "Marseilles, in 1805",
+    "Berne, in 1833"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "1807 is Garibaldi's birth year, and Piedmont is where Garibaldi joined a republican uprising in 1834.",
+    "Marseilles is where Mazzini founded Young Italy, not where he was born.",
+    "Berne is where he founded Young Europe in 1833."
+   ],
+   "w": "Mazzini was born in Genoa in 1805 and became a member of the secret society of the Carbonari. Watch the two Giuseppes: Mazzini born in Genoa in 1805, Garibaldi born in 1807 and dead in 1882. Genoa also carries a second fact from Section 2.3 — it was added to Piedmont by the Congress of Vienna.",
+   "id": 55
+  },
+  {
+   "z": 6,
+   "q": "Mazzini was sent into exile in 1831 for attempting a revolution in:",
+   "o": [
+    "Lombardy",
+    "Liguria",
+    "Sicily",
+    "Saxony"
+   ],
+   "a": 1,
+   "n": [
+    "Lombardy was an Italian-speaking province of the Habsburg Empire, and a marcher in Sorrieu's print.",
+    null,
+    "Sicily belongs to the Kingdom of the Two Sicilies, where Garibaldi marched in 1860.",
+    "Saxony is German, and appears only in the Vienna settlement."
+   ],
+   "w": "As a young man of 24 he was sent into exile in 1831 for attempting a revolution in Liguria. Note the arithmetic the chapter invites: born 1805, aged 24, exiled 1831. Also note that 1831 is a busy year in this chapter — the Polish armed rebellion against Russian rule and the failure of Italian revolutionary uprisings both fall in it.",
+   "id": 56
+  },
+  {
+   "z": 6,
+   "q": "Which pair correctly matches Mazzini's two underground societies to their cities?",
+   "o": [
+    "Young Italy in Berne; Young Europe in Marseilles",
+    "Young Italy in Marseilles; Young Europe in Berne",
+    "Young Italy in Genoa; Young Europe in Frankfurt",
+    "Young Italy in Rome; Young Europe in Vienna"
+   ],
+   "a": 1,
+   "n": [
+    "The cities are swapped — this is the single most common error in the section.",
+    null,
+    "Genoa is his birthplace and Frankfurt hosted the German National Assembly of 1848.",
+    "Rome was the last obstacle to Italian unification, and Vienna the seat of the conservative order."
+   ],
+   "w": "He founded Young Italy in Marseilles first, and then Young Europe in Berne, whose members were like-minded young men from Poland, France, Italy and the German states. Hook: <b>M</b>arseilles for the <b>M</b>ovement at home, Berne for the broader one. Following his model, secret societies were set up in Germany, France, Switzerland and Poland.",
+   "id": 57
+  },
+  {
+   "z": 6,
+   "q": "What did Mazzini believe about nations?",
+   "o": [
+    "That they were artificial inventions of monarchs",
+    "That God had intended nations to be the natural units of mankind",
+    "That they should be organised as constitutional monarchies",
+    "That language alone made a nation"
+   ],
+   "a": 1,
+   "n": [
+    "He held the opposite: monarchy was the enemy, and nations were natural.",
+    null,
+    "A monarchy subject to a parliament was the Frankfurt deputies' plan and Victor Emmanuel II's outcome, not Mazzini's aim.",
+    "Language as the maker of nations is the idea Renan explicitly criticised."
+   ],
+   "w": "Mazzini believed God had intended nations to be the natural units of mankind, so Italy could not continue as a patchwork of small states and kingdoms — it had to be forged into a single unified <i>republic</i> within a wider alliance of nations. The word republic is what makes him unacceptable to conservatives and, later, different from Cavour's monarchical route. Unification alone, he argued, could be the basis of Italian liberty.",
+   "id": 58
+  },
+  {
+   "z": 6,
+   "q": "How did Metternich describe Mazzini?",
+   "o": [
+    "'The most dangerous enemy of our social order'",
+    "'The architect of the nation'",
+    "'The sword of the German Rhine'",
+    "'The most celebrated of Italian freedom fighters'"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "'Architect' is the chapter's word for Bismarck's role in German unification.",
+    "That inscription is on Germania's sword in Lorenz Clasen's 1860 painting.",
+    "That is the chapter's own description of Garibaldi in Box 2."
+   ],
+   "w": "Metternich called him 'the most dangerous enemy of our social order', because Mazzini's relentless opposition to monarchy and his vision of democratic republics frightened the conservatives. The quotation is worth keeping exact, since it is the clearest evidence that conservative fear was of republicanism specifically, not of change in general.",
+   "id": 59
+  },
+  {
+   "z": 6,
+   "q": "Fig. 7 shows the founding of Young Europe in Berne in which year?",
+   "o": [
+    "1831",
+    "1833",
+    "1834",
+    "1848"
+   ],
+   "a": 1,
+   "n": [
+    "1831 is the year of Mazzini's exile after the Liguria attempt.",
+    null,
+    "1834 is the zollverein, List's essay, and Garibaldi's republican uprising in Piedmont.",
+    "1848 is the year of the revolutions and of Sorrieu's print."
+   ],
+   "w": "The print by Giacomo Mantegazza shows Mazzini and the founding of Young Europe in Berne in 1833 — the same year Garibaldi met Mazzini and joined the Young Italy movement. Two men, one year, one movement: 1833 is where the Italian story's two halves meet before splitting into republic and monarchy.",
+   "id": 60
+  },
+  {
+   "z": 7,
+   "q": "Where and when did the first upheaval of the 1830-1848 age of revolutions take place?",
+   "o": [
+    "France, in July 1830",
+    "Belgium, in 1831",
+    "Greece, in 1821",
+    "Germany, in 1848"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "The Brussels uprising was sparked <i>by</i> the July Revolution, so it came second.",
+    "The Greek struggle began in 1821, before this period, and the chapter treats it as a separate mobilising event.",
+    "1848 is the later, larger wave."
+   ],
+   "w": "The first upheaval took place in France in July 1830, when the Bourbon kings restored after 1815 were overthrown by liberal revolutionaries who installed a constitutional monarchy with Louis Philippe at its head. The chapter then shows the chain reaction: the July Revolution sparked an uprising in Brussels, which led to Belgium breaking away from the United Kingdom of the Netherlands.",
+   "id": 61
+  },
+  {
+   "z": 7,
+   "q": "Who was installed at the head of the constitutional monarchy in France after July 1830?",
+   "o": [
+    "Victor Emmanuel II",
+    "Louis Philippe",
+    "Friedrich Wilhelm IV",
+    "Napoleon"
+   ],
+   "a": 1,
+   "n": [
+    "Victor Emmanuel II was the king of Sardinia-Piedmont, proclaimed king of united Italy in 1861.",
+    null,
+    "Friedrich Wilhelm IV was the King of Prussia who rejected the Frankfurt crown.",
+    "Napoleon had fallen in 1814-15."
+   ],
+   "w": "Liberal revolutionaries installed a constitutional monarchy with Louis Philippe at its head — and in 1848, food shortages and unemployment brought Paris onto the streets, barricades went up, and Louis Philippe was forced to flee. He is the chapter's bracket around the two French revolutions of this period: installed in 1830, gone in 1848.",
+   "id": 62
+  },
+  {
+   "z": 7,
+   "q": "Metternich's remark 'When France sneezes, the rest of Europe catches cold' was made in connection with:",
+   "o": [
+    "The Congress of Vienna",
+    "The July Revolution of 1830 in France",
+    "The Greek war of independence",
+    "The Franco-Prussian war"
+   ],
+   "a": 1,
+   "n": [
+    "Vienna in 1815 is where he built the order that 1830 shook.",
+    null,
+    "The Greek struggle began in 1821, and its trigger in the chapter is the growth of revolutionary nationalism in Europe.",
+    "The war with France that mattered in 1870-71 belongs to Bismarck's unification and to the withdrawal of French troops from Rome."
+   ],
+   "w": "The remark comes in the account of the July Revolution of 1830, and the sentence that follows proves it: the July Revolution sparked an uprising in Brussels which led to Belgium breaking away from the United Kingdom of the Netherlands. Metternich is describing contagion, which is exactly how this chapter narrates 1830 and 1848.",
+   "id": 63
+  },
+  {
+   "z": 7,
+   "q": "Belgium broke away from which state after the 1830 uprising in Brussels?",
+   "o": [
+    "The Austrian Empire",
+    "The United Kingdom of the Netherlands",
+    "France",
+    "Prussia"
+   ],
+   "a": 1,
+   "n": [
+    "Austria was given control of northern Italy at Vienna, not of Belgium.",
+    null,
+    "Belgium had been annexed by Napoleon earlier, but in 1830 it separated from the Netherlands.",
+    "Prussia received territories on its western frontiers, but Belgium was placed in the Dutch kingdom."
+   ],
+   "w": "Belgium broke away from the United Kingdom of the Netherlands — the very state the Congress of Vienna had built in 1815, with Belgium inside it, to block French expansion. Fifteen years later that construction came apart, which is the chapter's neatest illustration that settlements imposed on peoples do not hold.",
+   "id": 64
+  },
+  {
+   "z": 7,
+   "q": "Greece had been part of the Ottoman Empire since:",
+   "o": [
+    "The thirteenth century",
+    "The fifteenth century",
+    "The eighteenth century",
+    "1821"
+   ],
+   "a": 1,
+   "n": [
+    "The chapter gives one century for this, and it is not the thirteenth.",
+    null,
+    "The eighteenth century is when Poland was partitioned, not when Greece came under Ottoman rule.",
+    "1821 is when the struggle for independence <i>began</i>."
+   ],
+   "w": "Greece had been part of the Ottoman Empire since the fifteenth century, and the growth of revolutionary nationalism in Europe sparked off a struggle for independence amongst the Greeks which began in 1821. Keep the three Greek dates in line: fifteenth century under Ottoman rule, 1821 struggle begins, 1832 independence recognised.",
+   "id": 65
+  },
+  {
+   "z": 7,
+   "q": "Who supported the Greek nationalists in their struggle?",
+   "o": [
+    "Only the Ottoman reformers",
+    "Greeks living in exile and West Europeans with sympathies for ancient Greek culture",
+    "The Habsburg emperor",
+    "The Congress of Vienna"
+   ],
+   "a": 1,
+   "n": [
+    "The Ottoman Empire was the power the Greeks were fighting; its reforms had very little success.",
+    null,
+    "The Habsburgs were a conservative monarchy hostile to nationalist revolt.",
+    "The Congress met in 1815 and was designed to prevent exactly this kind of movement."
+   ],
+   "w": "Nationalists in Greece got support from other Greeks living in exile and from many West Europeans who had sympathies for ancient Greek culture. Poets and artists lauded Greece as the cradle of European civilisation and mobilised public opinion for its struggle against a Muslim empire. This is the chapter's clearest case of culture doing political work, which is why the Greek war sits immediately before the section on Romanticism.",
+   "id": 66
+  },
+  {
+   "z": 7,
+   "q": "What happened to the English poet Lord Byron in the Greek war?",
+   "o": [
+    "He organised funds and later died of fever in 1824",
+    "He was killed in battle in 1821",
+    "He was exiled to Siberia",
+    "He painted The Massacre at Chios"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "He went to fight, but the chapter is specific that fever killed him, and in 1824.",
+    "Siberia is where Russian authorities sent Polish priests and bishops who refused to preach in Russian.",
+    "That painting is by Eugene Delacroix, also dated 1824."
+   ],
+   "w": "Byron organised funds and later went to fight in the war, where he died of fever in 1824. The exact cause matters, because 'died fighting for Greece' is the version most people remember and it is not what this page says. Two things share the year 1824: Byron's death and Delacroix's Massacre at Chios.",
+   "id": 67
+  },
+  {
+   "z": 7,
+   "q": "Which treaty recognised Greece as an independent nation?",
+   "o": [
+    "The Treaty of Vienna, 1815",
+    "The Treaty of Constantinople, 1832",
+    "The Act of Union, 1707",
+    "The Treaty of Frankfurt, 1848"
+   ],
+   "a": 1,
+   "n": [
+    "The Treaty of Vienna undid Napoleonic changes and restored monarchies.",
+    null,
+    "The Act of Union of 1707 joined England and Scotland into the United Kingdom of Great Britain.",
+    "There is no Treaty of Frankfurt in this chapter — Frankfurt hosted a parliament, not a treaty."
+   ],
+   "w": "The Treaty of Constantinople of 1832 recognised Greece as an independent nation. Store the chapter's three named treaties or acts as a set with their dates: Vienna 1815, Constantinople 1832, and the Act of Union 1707. Greece is the first nationalist movement in this chapter to actually succeed.",
+   "id": 68
+  },
+  {
+   "z": 7,
+   "q": "Who led the revolutions of the 1830s in the Italian and German states, the Ottoman provinces, Ireland and Poland?",
+   "o": [
+    "Peasant leagues",
+    "Liberal-nationalists of the educated middle-class elite, including professors, school-teachers and clerks",
+    "Army officers of the Habsburg Empire",
+    "The landed aristocracy"
+   ],
+   "a": 1,
+   "n": [
+    "Peasants revolted over hardship in 1848, but the chapter attributes leadership to another group.",
+    null,
+    "The military appears on the side that suppressed the 1848 liberal initiative in Germany.",
+    "The aristocracy was the class whose privileges these revolutions attacked."
+   ],
+   "w": "These revolutions were led by liberal-nationalists belonging to the educated middle-class elite, among whom were professors, school-teachers, clerks and members of the commercial middle classes. That list is worth memorising verbatim — it is the chapter's answer to 'who made nationalism?' and it links back to Section 2.1, where these groups first appear as the new middle class.",
+   "id": 69
+  },
+  {
+   "z": 8,
+   "q": "What did Romantic artists and poets generally criticise, and what did they turn to instead?",
+   "o": [
+    "They criticised folk culture and turned to classical models",
+    "They criticised the glorification of reason and science and focused on emotions, intuition and mystical feelings",
+    "They criticised monarchy and turned to constitutional law",
+    "They criticised industrialisation and turned to free trade"
+   ],
+   "a": 1,
+   "n": [
+    "Folk culture is what they went looking <i>for</i> — das volk was the treasure, not the target.",
+    null,
+    "Opposition to monarchy is the revolutionaries' politics, not Romanticism's method.",
+    "Free trade is the economic liberals' cause, argued by List and the zollverein."
+   ],
+   "w": "Romanticism was a cultural movement that criticised the glorification of reason and science and focused instead on emotions, intuition and mystical feelings, seeking to create a sense of shared collective heritage and a common cultural past as the basis of a nation. Notice what this makes possible: a nation can exist culturally before it exists politically, which is exactly the German situation in 1848.",
+   "id": 70
+  },
+  {
+   "z": 8,
+   "q": "Johann Gottfried Herder claimed true German culture was to be discovered among:",
+   "o": [
+    "The court aristocracy",
+    "The common people — <i>das volk</i>",
+    "The universities of Prussia",
+    "The German-speaking clergy"
+   ],
+   "a": 1,
+   "n": [
+    "The aristocracy spoke French for diplomacy and high society, which is nearly the opposite of Herder's point.",
+    null,
+    "List was a professor at Tübingen, but Herder looked outside the universities.",
+    "The clergy carry national resistance in Poland, not German culture in Herder's argument."
+   ],
+   "w": "Herder (1744-1803), a German philosopher, claimed true German culture was to be discovered among the common people — <i>das volk</i>. It was through folk songs, folk poetry and folk dances that the true spirit of the nation, the <i>volksgeist</i>, was popularised. Keep the pair separate: <i>das volk</i> is the people, <i>volksgeist</i> the spirit of the nation carried in their culture.",
+   "id": 71
+  },
+  {
+   "z": 8,
+   "q": "Why was the emphasis on vernacular language and local folklore politically useful?",
+   "o": [
+    "It carried the modern nationalist message to audiences who were mostly illiterate",
+    "It replaced the need for a constitution",
+    "It reduced the cost of printing newspapers",
+    "It satisfied the demands of the aristocracy"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "The constitution remained a central liberal demand right through 1848.",
+    "Printing costs are not discussed in this chapter.",
+    "Folk culture was invoked against aristocratic and foreign domination, not to please the elite."
+   ],
+   "w": "The emphasis on vernacular language and the collection of local folklore was not just to recover an ancient national spirit, but also to carry the modern nationalist message to large audiences who were mostly illiterate. Songs, dances and tales travel where pamphlets cannot. That is the practical answer to 'why did culture matter to nationalism?', and it is stronger than any answer about sentiment alone.",
+   "id": 72
+  },
+  {
+   "z": 8,
+   "q": "Poland was partitioned at the end of the eighteenth century by which powers?",
+   "o": [
+    "Russia, Prussia and Austria",
+    "Russia, France and Britain",
+    "Prussia, Austria and the Ottoman Empire",
+    "Russia, Prussia and the Netherlands"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "France and Britain do not partition Poland in this chapter.",
+    "The Ottoman Empire's losses were in the Balkans and Greece.",
+    "The Netherlands appears in the Vienna settlement, not in the partitions."
+   ],
+   "w": "Poland was partitioned by the Great Powers — Russia, Prussia and Austria. Even though Poland no longer existed as an independent territory, national feelings were kept alive through music and language. Note the same three names in the Vienna settlement, where Russia takes part of Poland again in 1815: Poland is the chapter's standing example of a nation without a state.",
+   "id": 73
+  },
+  {
+   "z": 8,
+   "q": "Karol Kurpinski turned which folk dances into nationalist symbols?",
+   "o": [
+    "The waltz and the mazurka",
+    "The polonaise and the mazurka",
+    "The polka and the tarantella",
+    "The polonaise and the minuet"
+   ],
+   "a": 1,
+   "n": [
+    "The waltz does not appear in this chapter; the mazurka does.",
+    null,
+    "Neither the polka nor the tarantella is named here.",
+    "The polonaise is right, but its partner in the text is the mazurka."
+   ],
+   "w": "Kurpinski celebrated the national struggle through his operas and music, turning folk dances like the polonaise and mazurka into nationalist symbols. Both names carry their homeland in them — the polonaise is 'the Polish dance', and the mazurka comes from Mazovia — which is exactly why they could stand for a country that had been wiped off the map.",
+   "id": 74
+  },
+  {
+   "z": 8,
+   "q": "What happened to the Polish language after the Russian occupation?",
+   "o": [
+    "It became the language of administration",
+    "It was forced out of schools and Russian was imposed everywhere",
+    "It was made compulsory in church services by the Russians",
+    "It was retained in schools but banned in print"
+   ],
+   "a": 1,
+   "n": [
+    "Russian, not Polish, was imposed as the language of rule.",
+    null,
+    "The clergy chose Polish for church gatherings themselves, as resistance — the Russians punished them for it.",
+    "The chapter describes removal from schools, not a print ban."
+   ],
+   "w": "After the Russian occupation the Polish language was forced out of schools and Russian was imposed everywhere. In 1831 an armed rebellion against Russian rule took place which was ultimately crushed, and after that many members of the clergy began to use language as a weapon of national resistance. Sequence to hold: occupation, language imposed, rebellion in 1831, crushed, then the Church takes over the fight.",
+   "id": 75
+  },
+  {
+   "z": 8,
+   "q": "What was done to Polish priests and bishops who refused to preach in Russian?",
+   "o": [
+    "They were fined and released",
+    "They were put in jail or sent to Siberia",
+    "They were exiled to France",
+    "They were forced to join the army"
+   ],
+   "a": 1,
+   "n": [
+    "The punishment described is far heavier than a fine.",
+    null,
+    "France sheltered other exiles in this chapter, but not these clergy.",
+    "Forced conscription was a grievance against French rule, not the Russian punishment here."
+   ],
+   "w": "A large number of priests and bishops were put in jail or sent to Siberia by the Russian authorities as punishment for their refusal to preach in Russian, and the use of Polish came to be seen as a symbol of the struggle against Russian dominance. This is the chapter's strongest example of language itself becoming a political act — no army, no parliament, just which words are spoken in church.",
+   "id": 76
+  },
+  {
+   "z": 8,
+   "q": "The Grimm brothers, Jacob and Wilhelm, were born in the German city of:",
+   "o": [
+    "Hanau, in 1785 and 1786",
+    "Hanover, in 1785 and 1786",
+    "Hanau, in 1812",
+    "Kassel, in 1798"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "Hanover appears on the map of German states; the brothers' city was Hanau.",
+    "1812 is the year they published their first collection of tales, not their birth.",
+    "Kassel is the province in Rebmann's almanac image of 1798."
+   ],
+   "w": "Jacob and Wilhelm Grimm were born in Hanau in 1785 and 1786 respectively. They studied law, spent six years travelling from village to village writing down fairy tales, published their first collection in 1812, and also produced a 33-volume dictionary of the German language. Numbers to keep: two brothers, 1785 and 1786, six years of travel, 1812, 33 volumes.",
+   "id": 77
+  },
+  {
+   "z": 8,
+   "q": "Why did the Grimm brothers consider collecting folktales part of a wider political effort?",
+   "o": [
+    "They saw French domination as a threat to German culture and the tales as expressions of a pure and authentic German spirit",
+    "They wanted to prove German was descended from Latin",
+    "They were commissioned by the Prussian king",
+    "They hoped to abolish the German confederation"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "No claim about German's descent from Latin appears in Box 1.",
+    "No royal commission is mentioned; they later became active in liberal politics, especially over freedom of the press.",
+    "Dissolving the confederation is not attributed to them."
+   ],
+   "w": "The Grimms saw French domination as a threat to German culture and believed the folktales they collected were expressions of a pure and authentic German spirit, so collecting tales and developing the German language were part of the wider effort to oppose French domination and create a German national identity. This is Herder's theory turned into a project, which is why Box 1 sits inside Section 3.1.",
+   "id": 78
+  },
+  {
+   "z": 8,
+   "q": "Delacroix's <i>The Massacre at Chios</i> (1824) depicts an incident in which how many Greeks were said to have been killed?",
+   "o": [
+    "11",
+    "18,000",
+    "20,000",
+    "30,000"
+   ],
+   "a": 2,
+   "n": [
+    "Eleven is the number of weavers shot in the Silesian village.",
+    "18,000 is the number of inhabitants in the Silesian villages Wolff described.",
+    null,
+    "About 30,000 is the number Garibaldi's Red Shirts grew to."
+   ],
+   "w": "The painting depicts an incident in which 20,000 Greeks were said to have been killed by Turks on the island of Chios, and it measures 4.19m by 3.54m. Note the hedge, 'were said to have been killed' — the chapter reports the claim, not a verified count. By dramatising the incident and focusing on the suffering of women and children, Delacroix sought to create sympathy for the Greeks.",
+   "id": 79
+  },
+  {
+   "z": 9,
+   "q": "What made the 1830s years of great economic hardship in Europe?",
+   "o": [
+    "An enormous increase in population, more job-seekers than employment, and cheap machine-made imports from England",
+    "A collapse of the zollverein",
+    "Napoleon's wars of conquest",
+    "The abolition of serfdom in Russia"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "The zollverein of 1834 expanded trade; it did not collapse.",
+    "The Napoleonic wars had ended by 1815.",
+    "Serfdom and bonded labour were abolished in the Habsburg dominions and Russia only after 1848."
+   ],
+   "w": "The first half of the nineteenth century saw an enormous increase in population, in most countries more seekers of jobs than employment, migration from rural areas into overcrowded city slums, and stiff competition from cheap machine-made goods imported from England. Textile production was hit hardest because it was carried out mainly in homes or small workshops and was only partly mechanised. This is the material background to every revolt in 1848.",
+   "id": 80
+  },
+  {
+   "z": 9,
+   "q": "What led to widespread pauperism in town and country?",
+   "o": [
+    "The rise of food prices or a year of bad harvest",
+    "The abolition of internal customs duties",
+    "The building of railways",
+    "The spread of Romanticism"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "Abolishing customs duties was a liberal reform welcomed by traders.",
+    "Railways stimulated mobility and helped harness economic interests to unification.",
+    "Romanticism was a cultural movement, not an economic pressure."
+   ],
+   "w": "The rise of food prices or a year of bad harvest led to widespread pauperism in town and country — and 1848 was one such year. In those regions of Europe where the aristocracy still enjoyed power, peasants also struggled under the burden of feudal dues and obligations. Two overlapping crises, food and feudal dues, meet the political revolution in the same year.",
+   "id": 81
+  },
+  {
+   "z": 9,
+   "q": "In 1848, food shortages and unemployment in Paris led to:",
+   "o": [
+    "Barricades and the flight of Louis Philippe",
+    "The coronation of Napoleon",
+    "The disbanding of the National Assembly",
+    "The restoration of the Bourbons"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "Napoleon's era had ended in 1814-15.",
+    "It was the Frankfurt assembly, in Germany, that was forced to disband.",
+    "The Bourbons had been overthrown in the July Revolution of 1830."
+   ],
+   "w": "Barricades were erected and Louis Philippe was forced to flee; the National Assembly then proclaimed a Republic, granted suffrage to all adult males above 21, and guaranteed the right to work, setting up national workshops to provide employment. Note the age: <b>above 21</b>, and males only. The right to work and the national workshops are the social half of 1848 that the middle-class liberals in Frankfurt would not concede.",
+   "id": 82
+  },
+  {
+   "z": 9,
+   "q": "To whom did the French National Assembly grant suffrage in 1848?",
+   "o": [
+    "All adults over 18",
+    "All adult males above 21",
+    "Property-owning men only",
+    "All men and women above 21"
+   ],
+   "a": 1,
+   "n": [
+    "No age of 18 appears in this chapter.",
+    null,
+    "That was the rule in revolutionary France in the 1790s; 1848 went further.",
+    "Women were still excluded, in France as in the Frankfurt elections."
+   ],
+   "w": "Suffrage was granted to all adult males above 21, together with a guaranteed right to work. Set this beside the earlier restriction to property-owning men and you have the chapter's story of the franchise: property, then all adult males, and women still outside it — which is what Louise Otto-Peters was writing about in 1849.",
+   "id": 83
+  },
+  {
+   "z": 9,
+   "q": "What was the weavers' grievance against the contractors in Silesia in 1845?",
+   "o": [
+    "The contractors imported machine-made cloth",
+    "The contractors supplied raw material and ordered finished textiles but drastically reduced their payments",
+    "The contractors refused to supply raw material at all",
+    "The contractors demanded feudal dues"
+   ],
+   "a": 1,
+   "n": [
+    "English machine-made imports hurt small producers generally, but the revolt was against the contractors' payments.",
+    null,
+    "Raw material was supplied; it was the payment that was cut.",
+    "Feudal dues were the peasants' burden where the aristocracy still held power."
+   ],
+   "w": "In 1845 weavers in Silesia led a revolt against contractors who supplied them raw material and gave them orders for finished textiles but drastically reduced their payments. The journalist Wilhelm Wolff described the desperate need for jobs being taken advantage of by contractors to push down the prices of the goods they ordered. Note the date — 1845, three years before 1848 — because this revolt is the chapter's warning shot, not part of the 1848 wave.",
+   "id": 84
+  },
+  {
+   "z": 9,
+   "q": "According to Wilhelm Wolff's account, what happened after the weavers marched to the contractor's mansion on 4 June?",
+   "o": [
+    "The contractor met their demands",
+    "They were treated with scorn and threats, and the contractor later returned with the army; eleven weavers were shot",
+    "The army refused to intervene",
+    "The village sheltered the contractor's family"
+   ],
+   "a": 1,
+   "n": [
+    "Their demand for higher wages was met with scorn and threats alternately.",
+    null,
+    "He returned 24 hours later having requisitioned the army, and it did act.",
+    "The neighbouring village refused to shelter such a person."
+   ],
+   "w": "The weavers marched in pairs at 2 p.m. on 4 June, were treated with scorn and threats, broke into the house and the storehouse, and the contractor fled and came back 24 hours later with the army; in the exchange that followed, eleven weavers were shot. Numbers to hold from this passage: 18,000 inhabitants in the villages, 4 June at 2 p.m., 24 hours, eleven weavers. The chapter also asks you to comment on Wolff's viewpoint — he is a sympathetic witness, not a neutral one.",
+   "id": 85
+  },
+  {
+   "z": 9,
+   "q": "What did the events of February 1848 in France bring about?",
+   "o": [
+    "The abdication of the monarch and a republic based on universal male suffrage",
+    "A constitutional monarchy under Louis Philippe",
+    "The election of the Frankfurt parliament",
+    "The restoration of the Bourbon dynasty"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "That was July 1830; by February 1848 Louis Philippe was the monarch being pushed out.",
+    "The Frankfurt parliament was a German assembly, elected in the same year but not by these events.",
+    "The Bourbons were restored in 1815 and overthrown in 1830."
+   ],
+   "w": "Events of February 1848 in France brought about the abdication of the monarch and a republic based on universal male suffrage. Elsewhere — Germany, Italy, Poland, the Austro-Hungarian Empire — men and women of the liberal middle classes combined demands for constitutionalism with national unification, pressing for a nation-state on parliamentary principles: a constitution, freedom of the press and freedom of association. Those three demands are the standard answer for what the liberals of 1848 wanted.",
+   "id": 86
+  },
+  {
+   "z": 9,
+   "q": "On 18 May 1848, how many elected representatives took their places in the Frankfurt parliament?",
+   "o": [
+    "39",
+    "521",
+    "831",
+    "1,848"
+   ],
+   "a": 2,
+   "n": [
+    "39 is the number of states in the German confederation.",
+    "521 does not appear in this chapter.",
+    null,
+    "The year is 1848; the number of deputies is different."
+   ],
+   "w": "831 elected representatives marched in a festive procession to take their places in the Frankfurt parliament, convened in the Church of St Paul. The three details travel together — 18 May 1848, 831 representatives, the Church of St Paul — and the same church carries Philip Veit's Germania banner from March 1848, hung from its ceiling.",
+   "id": 87
+  },
+  {
+   "z": 9,
+   "q": "What kind of constitution did the Frankfurt parliament draft, and what became of it?",
+   "o": [
+    "A republican constitution accepted by Friedrich Wilhelm IV",
+    "A constitution for a German nation headed by a monarchy subject to a parliament, which Friedrich Wilhelm IV rejected",
+    "A constitution creating a customs union",
+    "A constitution granting women the vote"
+   ],
+   "a": 1,
+   "n": [
+    "It was not republican, and the Prussian king did not accept it — he joined other monarchs to oppose the assembly.",
+    null,
+    "The customs union was an economic arrangement of 1834.",
+    "Women were denied suffrage rights during the election of the Assembly."
+   ],
+   "w": "The deputies drafted a constitution for a German nation headed by a monarchy subject to a parliament, and when they offered the crown on those terms to Friedrich Wilhelm IV, King of Prussia, he rejected it and joined other monarchs to oppose the elected assembly. The offer is the exam-critical bit: the liberals were willing to keep a king, and the king still refused, because the condition was that parliament would hold him.",
+   "id": 88
+  },
+  {
+   "z": 9,
+   "q": "Why did the Frankfurt parliament lose its social base?",
+   "o": [
+    "It was dominated by the middle classes, who resisted the demands of workers and artisans and so lost their support",
+    "It admitted too many workers' representatives",
+    "It moved out of Frankfurt",
+    "It refused to draft a constitution"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "Workers and artisans were not accommodated; their demands were resisted.",
+    "It stayed in the Church of St Paul until troops were called in.",
+    "It did draft a constitution — that was its main achievement."
+   ],
+   "w": "The parliament was dominated by the middle classes who resisted the demands of workers and artisans and consequently lost their support; as the opposition of the aristocracy and military grew stronger, its social basis eroded, troops were called in and the assembly was forced to disband. The lesson the chapter draws is that liberal nationalism in 1848 failed partly because it would not carry the poor with it.",
+   "id": 89
+  },
+  {
+   "z": 9,
+   "q": "How were women treated at the Frankfurt parliament?",
+   "o": [
+    "They were elected as deputies in small numbers",
+    "They were denied suffrage rights in the election and admitted only as observers in the visitors' gallery",
+    "They were barred from the building entirely",
+    "They were given seats but no vote in the assembly"
+   ],
+   "a": 1,
+   "n": [
+    "No women were elected; large numbers had participated in the movement without gaining political rights.",
+    null,
+    "They were admitted — Fig. 10 asks you to notice the women in the upper left gallery.",
+    "They were observers standing in the gallery, not seated deputies."
+   ],
+   "w": "Despite forming their own political associations, founding newspapers and taking part in meetings and demonstrations, women were denied suffrage rights during the election of the Assembly and admitted only as observers to stand in the visitors' gallery. Source C sets three voices against each other on this: Carl Welcker, a Frankfurt deputy, arguing that equality between the sexes would destroy the family; Louise Otto-Peters (1819-95), founder of a women's journal, insisting liberty is indivisible; and an anonymous reader writing in 1850 that a propertied woman is excluded while the 'stupidest cattle-herder' may vote.",
+   "id": 90
+  },
+  {
+   "z": 9,
+   "q": "What concessions did the autocratic monarchies of Central and Eastern Europe make after 1848?",
+   "o": [
+    "They granted universal suffrage",
+    "They abolished serfdom and bonded labour, and the Habsburg rulers granted more autonomy to the Hungarians in 1867",
+    "They dissolved their armies",
+    "They restored the pre-revolutionary order completely"
+   ],
+   "a": 1,
+   "n": [
+    "Suffrage was not extended in this way; the concessions listed are social and administrative.",
+    null,
+    "A modern army was one of the things conservatives wanted to strengthen, not dissolve.",
+    "Conservative forces suppressed the liberal movements of 1848 but could not restore the old order — that is the chapter's exact phrasing."
+   ],
+   "w": "Monarchs realised the cycles of revolution and repression could only be ended by granting concessions, so serfdom and bonded labour were abolished in the Habsburg dominions and in Russia, and the Habsburg rulers granted more autonomy to the Hungarians in 1867. The framing sentence is the one to quote: conservative forces could suppress liberal movements in 1848, but they could not restore the old order.",
+   "id": 91
+  },
+  {
+   "z": 10,
+   "q": "After 1848, how did the character of nationalism in Europe change?",
+   "o": [
+    "It became more closely tied to democracy and revolution",
+    "It moved away from its association with democracy and revolution and was mobilised by conservatives for state power",
+    "It disappeared until 1871",
+    "It became a purely cultural movement"
+   ],
+   "a": 1,
+   "n": [
+    "The opposite: the democratic-revolutionary phase is the one that ended.",
+    null,
+    "It did not disappear; it powered the unification of Italy from 1859 and Germany from 1866.",
+    "Culture mattered in Section 3.1, but after 1848 the chapter emphasises armies and state power."
+   ],
+   "w": "After 1848 nationalism in Europe moved away from its association with democracy and revolution, and nationalist sentiments were often mobilised by conservatives for promoting state power and achieving political domination over Europe. This single sentence is the bridge into Bismarck and Cavour: the same idea, now in the hands of the people it used to frighten.",
+   "id": 92
+  },
+  {
+   "z": 10,
+   "q": "The large landowners of Prussia who backed the repression of the 1848 liberal initiative were called:",
+   "o": [
+    "Jacobins",
+    "Junkers",
+    "Carbonari",
+    "Red Shirts"
+   ],
+   "a": 1,
+   "n": [
+    "Jacobin clubs were the pro-revolutionary societies of the 1790s.",
+    null,
+    "The Carbonari was the Italian secret society Mazzini joined.",
+    "The Red Shirts were Garibaldi's volunteers."
+   ],
+   "w": "The liberal initiative to nation-building was repressed by the combined forces of the monarchy and the military, supported by the large landowners called Junkers of Prussia. From then on Prussia took on the leadership of the movement for national unification. The Junkers are why German unification came from above rather than from a parliament.",
+   "id": 93
+  },
+  {
+   "z": 10,
+   "q": "Who was the architect of German unification, and with what instruments?",
+   "o": [
+    "Friedrich Wilhelm IV, with the Frankfurt parliament",
+    "Otto von Bismarck, chief minister, with the Prussian army and bureaucracy",
+    "Kaiser William I, with the zollverein",
+    "General von Roon, with the German confederation"
+   ],
+   "a": 1,
+   "n": [
+    "Friedrich Wilhelm IV rejected the crown the Frankfurt parliament offered him.",
+    null,
+    "William I was proclaimed German Emperor, but the chapter names another man as architect.",
+    "Von Roon appears as chief commander of the Prussian army in the caption of Fig. 11, not as architect."
+   ],
+   "w": "Prussia's chief minister, Otto von Bismarck, was the architect of this process, carried out with the help of the Prussian army and bureaucracy. The chapter's own section heading asks whether the army can be the architect of a nation, and this is its answer: in Germany, largely yes. 'Architect' is the word to reproduce in an answer.",
+   "id": 94
+  },
+  {
+   "z": 10,
+   "q": "German unification was completed by three wars over seven years, fought against:",
+   "o": [
+    "Austria, Denmark and France",
+    "Austria, Russia and France",
+    "Denmark, Italy and Britain",
+    "France, Italy and the Ottoman Empire"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "Russia is not among the three opponents named.",
+    "Britain and Italy did not fight Prussia in this account.",
+    "The Ottoman Empire's wars in this chapter are in the Balkans and Greece."
+   ],
+   "w": "Three wars over seven years — with Austria, Denmark and France — ended in Prussian victory and completed the process of unification. Pair the count with the date range in the chapter's own list: unification of Germany, 1866-1871. If asked to 'briefly trace' German unification, this line plus 18 January 1871 carries most of the marks.",
+   "id": 95
+  },
+  {
+   "z": 10,
+   "q": "Where and when was William I proclaimed German Emperor?",
+   "o": [
+    "In Berlin, in January 1866",
+    "In the Hall of Mirrors at the Palace of Versailles, on 18 January 1871",
+    "In the Church of St Paul at Frankfurt, in May 1848",
+    "At the Congress of Vienna, in 1815"
+   ],
+   "a": 1,
+   "n": [
+    "1866 is the war with Austria, and Berlin is not where the ceremony took place.",
+    null,
+    "The Church of St Paul is where the 831 deputies met in 1848.",
+    "Vienna in 1815 restored monarchies rather than making an emperor."
+   ],
+   "w": "On the bitterly cold morning of 18 January 1871, an assembly of German princes, army representatives and Prussian ministers including Bismarck gathered in the unheated Hall of Mirrors at Versailles to proclaim the new German Empire headed by Kaiser William I of Prussia. The detail that the hall was unheated is the chapter's own, and it is a useful memory hook: a German empire proclaimed in a cold French palace.",
+   "id": 96
+  },
+  {
+   "z": 10,
+   "q": "What did the new German state place a strong emphasis on modernising?",
+   "o": [
+    "The currency, banking, legal and judicial systems",
+    "Agriculture and land redistribution",
+    "Universal education and women's rights",
+    "The navy and overseas colonies"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "Land reform is not part of this passage; the Junkers kept their estates.",
+    "Women's rights had been refused in 1848 and are not listed here.",
+    "Naval rivalry appears only in Section 6, among the powers competing over the Balkans."
+   ],
+   "w": "The new state placed a strong emphasis on modernising the currency, banking, legal and judicial systems in Germany, and Prussian measures and practices often became a model for the rest of Germany. This is the chapter's evidence that nation-building in Germany demonstrated the dominance of Prussian state power — unification meant Prussianisation.",
+   "id": 97
+  },
+  {
+   "z": 10,
+   "q": "Anton von Werner's painting of the proclamation of the German empire (Fig. 11) was presented to Bismarck:",
+   "o": [
+    "On the day of the ceremony in 1871",
+    "On his seventieth birthday in 1885",
+    "At the Congress of Vienna",
+    "At the Frankfurt parliament"
+   ],
+   "a": 1,
+   "n": [
+    "The monumental work was completed later, not handed over at the ceremony.",
+    null,
+    "Vienna met in 1815, long before Bismarck's career.",
+    "Frankfurt's assembly of 1848 had been dissolved decades earlier."
+   ],
+   "w": "The monumental work, 2.7m by 2.7m, was completed and presented by the artist to Bismarck on the latter's seventieth birthday in 1885. Two picture measurements appear in this chapter and are easily swapped: Delacroix's Chios at 4.19m by 3.54m and von Werner's proclamation at 2.7m square.",
+   "id": 98
+  },
+  {
+   "z": 10,
+   "q": "During the middle of the nineteenth century, how many states was Italy divided into, and how many were ruled by an Italian princely house?",
+   "o": [
+    "Seven states, of which one — Sardinia-Piedmont — was ruled by an Italian princely house",
+    "Thirty-nine states, of which two were Italian-ruled",
+    "Seven states, all ruled by Italian princes",
+    "Three states, ruled by Austria, the Pope and Spain"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "39 is the number of German states in the confederation.",
+    "Only one was under an Italian princely house — that is the point being made.",
+    "Those three powers dominated the north, centre and south, but the chapter counts seven states."
+   ],
+   "w": "Italy was divided into seven states, of which only one, Sardinia-Piedmont, was ruled by an Italian princely house: the north was under the Austrian Habsburgs, the centre ruled by the Pope and the southern regions under the domination of the Bourbon kings of Spain. Even the Italian language had not acquired one common form. Seven states, one Italian ruler — that ratio is why unification had to start from Sardinia-Piedmont.",
+   "id": 99
+  },
+  {
+   "z": 10,
+   "q": "After the failure of the revolutionary uprisings of 1831 and 1848, who took up the task of unifying Italy through war?",
+   "o": [
+    "Mazzini and Young Italy",
+    "Sardinia-Piedmont under King Victor Emmanuel II",
+    "The Pope and the Papal States",
+    "Garibaldi and the Carbonari"
+   ],
+   "a": 1,
+   "n": [
+    "Mazzini's programme for a unitary Italian republic is exactly what had failed in 1831 and 1848.",
+    null,
+    "The Papal States were the last obstacle to unification, not its agent.",
+    "Garibaldi led volunteers in support of the effort, but the mantle fell on the state, not the secret society."
+   ],
+   "w": "The failure of revolutionary uprisings in both 1831 and 1848 meant that the mantle now fell on Sardinia-Piedmont under its ruler King Victor Emmanuel II to unify the Italian states through war. Its ruling elites saw a unified Italy as a chance for economic development and political dominance. Note the shift in method and aim: republic by revolution becomes monarchy by war.",
+   "id": 100
+  },
+  {
+   "z": 10,
+   "q": "Which description of Chief Minister Cavour is accurate according to the chapter?",
+   "o": [
+    "A revolutionary republican who spoke only Italian",
+    "Neither a revolutionary nor a democrat, and he spoke French much better than Italian",
+    "A Prussian-trained soldier who led the Red Shirts",
+    "A member of the Carbonari exiled in 1831"
+   ],
+   "a": 1,
+   "n": [
+    "Cavour was neither of those things, and his Italian was the weaker language.",
+    null,
+    "The Red Shirts were Garibaldi's volunteers; Cavour was a diplomat, not their commander.",
+    "The Carbonari and the 1831 exile belong to Mazzini."
+   ],
+   "w": "Cavour, who led the movement to unify the regions of Italy, was neither a revolutionary nor a democrat, and like many wealthy and educated members of the Italian elite he spoke French much better than he did Italian. This detail is doing real work: it echoes Section 2.1, where the aristocracy across Europe spoke French, and it shows how far the leaders of unification were from the people they unified.",
+   "id": 101
+  },
+  {
+   "z": 10,
+   "q": "How did Sardinia-Piedmont defeat the Austrian forces in 1859?",
+   "o": [
+    "Through a tactful diplomatic alliance with France engineered by Cavour",
+    "With Prussian military support arranged by Bismarck",
+    "By a popular uprising in Lombardy",
+    "With help from the Papal troops"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "Prussia's role in the Italian story is indirect: in 1870 its war with France drew French troops out of Rome.",
+    "Popular uprisings had failed in 1831 and 1848 — that failure is why the state took over.",
+    "French and Papal troops were on the other side when Garibaldi marched on Rome in 1867."
+   ],
+   "w": "Through a tactful diplomatic alliance with France engineered by Cavour, Sardinia-Piedmont succeeded in defeating the Austrian forces in 1859. Set that beside the chapter's date list — unification of Italy, 1859-1870 — and 1859 is where the sequence starts. Diplomacy first, volunteers second: Garibaldi's armed volunteers joined the fray alongside the regular troops.",
+   "id": 102
+  },
+  {
+   "z": 10,
+   "q": "In 1860, Garibaldi led which expedition, and how large did his volunteer force grow?",
+   "o": [
+    "The Expedition of the Thousand to South Italy; it grew to about 30,000",
+    "The march on Rome; it grew to about 20,000",
+    "The Expedition of the Thousand to Lombardy; it grew to about 1,000",
+    "The Red Shirt rising in Piedmont; it grew to about 3,000"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "The march on Rome came in 1867, and 20,000 is the number of Greeks in Delacroix's painting.",
+    "The expedition went to South Italy and the Kingdom of the Two Sicilies, and the force grew far beyond a thousand.",
+    "The Piedmont republican uprising was 1834, and it was suppressed."
+   ],
+   "w": "In 1860 Garibaldi led the famous Expedition of the Thousand to South Italy, with fresh volunteers joining until their numbers grew to about 30,000; they were popularly known as the Red Shirts. He won the support of local peasants in the Kingdom of the Two Sicilies in order to drive out the Spanish rulers. Note the hedge 'about 30,000' — the chapter does not give an exact figure.",
+   "id": 103
+  },
+  {
+   "z": 10,
+   "q": "In 1861 Victor Emmanuel II was proclaimed king of united Italy. What does the chapter say about ordinary Italians at that moment?",
+   "o": [
+    "They had campaigned for unification for decades",
+    "Illiteracy rates were very high and much of the population remained blissfully unaware of liberal-nationalist ideology",
+    "They rejected the monarchy in a plebiscite",
+    "They demanded a republic under Mazzini"
+   ],
+   "a": 1,
+   "n": [
+    "The chapter says the opposite of a popular campaign — awareness itself was thin.",
+    null,
+    "No plebiscite on the Italian monarchy is described here.",
+    "Mazzini's republican programme had already failed in 1831 and 1848."
+   ],
+   "w": "Much of the Italian population, among whom rates of illiteracy were very high, remained blissfully unaware of liberal-nationalist ideology, and the peasant masses who had supported Garibaldi in southern Italy had never heard of <i>Italia</i> — they believed 'La Talia' was Victor Emmanuel's wife. It is the chapter's sharpest reminder that a nation-state can be built before a national consciousness exists.",
+   "id": 104
+  },
+  {
+   "z": 10,
+   "q": "When and why were the Papal States finally joined to Italy?",
+   "o": [
+    "In 1867, when Garibaldi's Red Shirts defeated the French garrison",
+    "In 1870, when France withdrew its troops from Rome during its war with Prussia",
+    "In 1861, when Victor Emmanuel II was proclaimed king",
+    "In 1859, after the defeat of Austria"
+   ],
+   "a": 1,
+   "n": [
+    "In 1867 the Red Shirts proved to be no match for the combined French and Papal troops.",
+    null,
+    "In 1861 Rome was still held, with a French garrison stationed there.",
+    "1859 dealt with Austrian power in the north, not with Rome."
+   ],
+   "w": "It was only in 1870, when France withdrew its troops from Rome during its war with Prussia, that the Papal States were finally joined to Italy. So the last piece of Italy falls into place because of a German war — the two unifications in this chapter are not separate stories. Garibaldi's 1867 attempt on Rome failed against the combined French and Papal troops.",
+   "id": 105
+  },
+  {
+   "z": 10,
+   "q": "According to Box 2, what did Garibaldi do between 1834 and 1848?",
+   "o": [
+    "He led the Expedition of the Thousand",
+    "He fled to South America after a suppressed republican uprising in Piedmont and lived in exile till 1848",
+    "He served as chief minister of Sardinia-Piedmont",
+    "He commanded the Papal garrison in Rome"
+   ],
+   "a": 1,
+   "n": [
+    "The Expedition of the Thousand was 1860.",
+    null,
+    "Cavour was the chief minister.",
+    "The garrison in Rome was French, and Garibaldi attacked it in 1867."
+   ],
+   "w": "Garibaldi (1807-82) met Mazzini in 1833, joined the Young Italy movement, took part in a republican uprising in Piedmont in 1834, and when it was suppressed fled to South America, where he lived in exile till 1848; in 1854 he came round to supporting Victor Emmanuel II. He came from a family engaged in coastal trade and was a sailor in the merchant navy — the detail behind the caricature in Fig. 15, where he helps the king pull on the boot named 'Italy'.",
+   "id": 106
+  },
+  {
+   "z": 10,
+   "q": "What were the primary identities of the people who inhabited the British Isles before the eighteenth century?",
+   "o": [
+    "National identities: British and Irish",
+    "Ethnic ones — English, Welsh, Scot or Irish",
+    "Religious ones only: Catholic and Protestant",
+    "Regional ones based on county"
+   ],
+   "a": 1,
+   "n": [
+    "There was no British nation prior to the eighteenth century, which is the chapter's opening claim in this section.",
+    null,
+    "The Catholic-Protestant division is central to the Irish part of the story, but the chapter names ethnic identity as primary.",
+    "County identity is not discussed."
+   ],
+   "w": "There was no British nation prior to the eighteenth century; the primary identities were <b>ethnic</b> ones — English, Welsh, Scot or Irish — each with its own cultural and political traditions. The chapter defines ethnic as relating to a common racial, tribal or cultural origin that a community identifies with or claims. Britain is called 'the strange case' because its nation-state came out of a long-drawn-out process rather than a sudden upheaval or revolution.",
+   "id": 107
+  },
+  {
+   "z": 10,
+   "q": "In 1688, what happened in England?",
+   "o": [
+    "The Act of Union was signed with Scotland",
+    "The English parliament seized power from the monarchy at the end of a protracted conflict",
+    "Ireland was incorporated into the United Kingdom",
+    "The Union Jack was adopted"
+   ],
+   "a": 1,
+   "n": [
+    "The Act of Union came in 1707.",
+    null,
+    "Ireland was forcibly incorporated in 1801.",
+    "The flag is listed among the symbols of the new Britain, without a date."
+   ],
+   "w": "The English parliament, which had seized power from the monarchy in 1688 at the end of a protracted conflict, was the instrument through which a nation-state with England at its centre came to be forged. Britain's three dates run 1688 parliament, 1707 union with Scotland, 1801 incorporation of Ireland — a state built by legislation rather than revolution.",
+   "id": 108
+  },
+  {
+   "z": 10,
+   "q": "What did the Act of Union of 1707 achieve in effect?",
+   "o": [
+    "It gave Scotland equal power in a shared parliament",
+    "It formed the 'United Kingdom of Great Britain' and let England impose its influence on Scotland",
+    "It ended the repression of the Scottish Highlands",
+    "It incorporated Ireland into Britain"
+   ],
+   "a": 1,
+   "n": [
+    "The British parliament was henceforth dominated by its English members.",
+    null,
+    "Repression continued: the Catholic clans of the Highlands suffered terrible repression whenever they asserted independence.",
+    "Ireland's incorporation came in 1801, after Wolfe Tone's failed revolt of 1798."
+   ],
+   "w": "The Act of Union between England and Scotland resulted in the 'United Kingdom of Great Britain' and meant, in effect, that England was able to impose its influence on Scotland: the parliament was dominated by English members, and Scotland's distinctive culture and political institutions were systematically suppressed. Scottish Highlanders were forbidden to speak Gaelic or wear their national dress, and large numbers were forcibly driven out of their homeland.",
+   "id": 109
+  },
+  {
+   "z": 10,
+   "q": "After whose failed revolt was Ireland forcibly incorporated into the United Kingdom in 1801?",
+   "o": [
+    "Wolfe Tone and his United Irishmen, in 1798",
+    "Giuseppe Mazzini and Young Europe, in 1831",
+    "The Catholic clans of the Scottish Highlands, in 1707",
+    "Louis Philippe's liberal revolutionaries, in 1830"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "Mazzini's Liguria attempt was in Italy in 1831.",
+    "The Highland clans' repression is a separate Scottish thread with no such date.",
+    "The July Revolution was in France."
+   ],
+   "w": "After a failed revolt led by Wolfe Tone and his United Irishmen in 1798, Ireland was forcibly incorporated into the United Kingdom in 1801. Ireland was deeply divided between Catholics and Protestants, and the English helped the Protestants establish dominance over a largely Catholic country. Note that 1798 does double duty in this chapter: Wolfe Tone's revolt and Rebmann's German almanac.",
+   "id": 110
+  },
+  {
+   "z": 10,
+   "q": "Which symbols were actively promoted to forge the new 'British nation'?",
+   "o": [
+    "The Union Jack, 'God Save Our Noble King' and the English language",
+    "The Gaelic language and Highland dress",
+    "The tricolour and the Marseillaise",
+    "Marianne on coins and stamps"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "Highlanders were forbidden to speak Gaelic or wear their national dress.",
+    "The tricolour is French; no anthem of that name appears in this chapter.",
+    "Marianne is the French allegory, marked on coins and stamps in Section 5."
+   ],
+   "w": "The symbols of the new Britain — the British flag or Union Jack, the national anthem 'God Save Our Noble King', and the English language — were actively promoted, and the older nations survived only as subordinate partners in this union. The pattern is the same as revolutionary France's flag, hymns and standard language, but here it is one nation's culture imposed on others rather than a new one invented for all.",
+   "id": 111
+  },
+  {
+   "z": 11,
+   "q": "The chapter defines an allegory as:",
+   "o": [
+    "A story with a single, literal meaning",
+    "An abstract idea expressed through a person or a thing, giving a story two meanings, one literal and one symbolic",
+    "A direct vote on a proposal",
+    "A system of ideas reflecting a social and political vision"
+   ],
+   "a": 1,
+   "n": [
+    "An allegorical story has two meanings, not one — that is the whole definition.",
+    null,
+    "That is a plebiscite.",
+    "That is an ideology."
+   ],
+   "w": "An allegory is when an abstract idea — greed, envy, freedom, liberty — is expressed through a person or a thing, and an allegorical story has two meanings, one literal and one symbolic. Artists personified nations because it is easy to represent a ruler through a portrait but hard to give a face to a nation. The female form chosen did not stand for any particular woman; it gave the abstract idea of the nation a concrete form.",
+   "id": 112
+  },
+  {
+   "z": 11,
+   "q": "What are the attributes of Liberty in French Revolutionary art?",
+   "o": [
+    "The red cap, or the broken chain",
+    "The crown of oak leaves",
+    "The blindfold and weighing scales",
+    "The breastplate with an eagle"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "The crown of oak leaves belongs to Germania and stands for heroism.",
+    "The blindfold and scales belong to Justice.",
+    "The breastplate with an eagle is Germania's symbol of the German empire and of strength."
+   ],
+   "w": "The attributes of Liberty are the red cap, or the broken chain, while Justice is generally a blindfolded woman carrying a pair of weighing scales. Both come from the French Revolution's practice of using female allegory to portray Liberty, Justice and the Republic through specific objects or symbols. Keep the attribute lists apart by their owner: Liberty, Justice, Marianne, Germania.",
+   "id": 113
+  },
+  {
+   "z": 11,
+   "q": "Why was the French allegory named Marianne significant?",
+   "o": [
+    "It was the name of the queen",
+    "It was a popular Christian name, which underlined the idea of a people's nation",
+    "It came from Latin and meant 'free'",
+    "It was the name of a martyr of the Revolution"
+   ],
+   "a": 1,
+   "n": [
+    "The allegory deliberately stood for no particular woman in real life, least of all a queen.",
+    null,
+    "<i>Liber</i> is the Latin root meaning free, and it gives us liberalism.",
+    "Martyrs were commemorated by the revolutionaries, but that is not what the name signals."
+   ],
+   "w": "In France the allegory was christened Marianne, a popular Christian name, which underlined the idea of a people's nation. Her characteristics were drawn from those of Liberty and the Republic — the red cap, the tricolour, the cockade. A common name for a common nation: that is the argument the choice of name is making.",
+   "id": 114
+  },
+  {
+   "z": 11,
+   "q": "How were people reminded of Marianne as a national symbol?",
+   "o": [
+    "Statues in public squares, and images on coins and stamps",
+    "A banner hung in the Church of St Paul",
+    "Operas and folk dances",
+    "A 33-volume dictionary"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "That is Philip Veit's Germania of 1848, painted on a cotton banner for the Frankfurt parliament.",
+    "Operas and folk dances are Karol Kurpinski's Polish nationalism.",
+    "The dictionary is the Grimm brothers' German-language project."
+   ],
+   "w": "Statues of Marianne were erected in public squares to remind the public of the national symbol of unity and to persuade them to identify with it, and Marianne images were marked on coins and stamps — Fig. 16 shows the postage stamps of 1850 carrying her figure. Coins and stamps put the nation in every pocket, which is why the chapter mentions them at all.",
+   "id": 115
+  },
+  {
+   "z": 11,
+   "q": "Germania wears a crown of oak leaves because:",
+   "o": [
+    "Oak was the cheapest material available to artists",
+    "The German oak stands for heroism",
+    "Oak was the emblem of the Habsburg emperor",
+    "The oak was the symbol of the zollverein"
+   ],
+   "a": 1,
+   "n": [
+    "The reason given is symbolic, not practical.",
+    null,
+    "The Habsburg emperor is not connected to the oak in this chapter.",
+    "The customs union has no emblem in the text."
+   ],
+   "w": "In visual representations Germania wears a crown of oak leaves, as the German oak stands for heroism. Box 3 lists that meaning alongside the others — broken chains for being freed, the breastplate with an eagle for the strength of the German empire, the sword for readiness to fight, the olive branch around the sword for willingness to make peace, and the rays of the rising sun for the beginning of a new era.",
+   "id": 116
+  },
+  {
+   "z": 11,
+   "q": "In Box 3, what is the significance of the olive branch around the sword?",
+   "o": [
+    "Readiness to fight",
+    "Willingness to make peace",
+    "Being freed",
+    "The beginning of a new era"
+   ],
+   "a": 1,
+   "n": [
+    "That is the sword itself; the branch modifies its meaning.",
+    null,
+    "Being freed is the meaning of the broken chains.",
+    "A new era is signalled by the rays of the rising sun."
+   ],
+   "w": "The sword means readiness to fight and the olive branch around it means willingness to make peace — the two are deliberately combined in one object, so a question can hang on which part of it you are being asked about. This is the pair most often mixed up in Box 3; read the attribute column carefully before answering.",
+   "id": 117
+  },
+  {
+   "z": 11,
+   "q": "According to Box 3, what does the black, red and gold tricolour signify?",
+   "o": [
+    "The flag of the German empire after 1871",
+    "The flag of the liberal-nationalists in 1848, banned by the Dukes of the German states",
+    "The flag of the Habsburg Empire",
+    "The flag of the Frankfurt parliament's monarchy"
+   ],
+   "a": 1,
+   "n": [
+    "The empire's emblem in Box 3 is the breastplate with an eagle.",
+    null,
+    "The Habsburgs are not given a flag in this chapter.",
+    "The parliament met under Veit's Germania banner, and the tricolour predates its constitutional plan."
+   ],
+   "w": "The black, red and gold tricolour was the flag of the liberal-nationalists in 1848, banned by the Dukes of the German states. This is why the flag in Sorrieu's 1848 print is a claim rather than a fact: the peoples of Germany march under a banner their own rulers had outlawed. Banned flag, hoped-for nation.",
+   "id": 118
+  },
+  {
+   "z": 11,
+   "q": "Philip Veit's <i>Germania</i> of 1848 was painted on a cotton banner because:",
+   "o": [
+    "Canvas was unavailable during the revolution",
+    "It was meant to hang from the ceiling of the Church of St Paul, where the Frankfurt parliament was convened in March 1848",
+    "It was to be carried into battle by the Red Shirts",
+    "It was designed for a postage stamp"
+   ],
+   "a": 1,
+   "n": [
+    "No shortage of materials is mentioned in the chapter.",
+    null,
+    "The Red Shirts were Garibaldi's Italian volunteers in 1860.",
+    "The 1850 stamps carried Marianne, not Germania."
+   ],
+   "w": "Veit prepared the painting on a cotton banner because it was meant to hang from the ceiling of the Church of St Paul, where the Frankfurt parliament was convened in March 1848. That is the same church where the 831 deputies took their seats on 18 May, so Fig. 10 and Fig. 17 show the same room. The chapter's activity also notes that in an earlier rendering of 1836 Veit had placed the Kaiser's crown where the broken chain now sits.",
+   "id": 119
+  },
+  {
+   "z": 11,
+   "q": "What is inscribed on Germania's sword in Lorenz Clasen's 1860 painting?",
+   "o": [
+    "'The people must seize their own freedom!'",
+    "'The German sword protects the German Rhine'",
+    "'Take freedom and equality from us, the model of humanity'",
+    "'How long will thinking be allowed to us?'"
+   ],
+   "a": 1,
+   "n": [
+    "That slogan is on Rebmann's German almanac of 1798.",
+    null,
+    "That sarcastic inscription is on the plaque in Fig. 4, the Tree of Liberty at Zweibrücken.",
+    "That is the plaque in the 1820 caricature 'The Club of Thinkers'."
+   ],
+   "w": "Clasen was commissioned in 1860 to paint <i>Germania guarding the Rhine</i>, and the inscription on her sword reads 'The German sword protects the German Rhine.' The chapter gives you four such inscriptions and each belongs to a different image and decade, so treat them as a matching set: 1798 almanac, Zweibrücken plaque, 1820 Club of Thinkers, 1860 Germania. Julius Hübner's fallen Germania of 1850 completes the sequence of moods — hope in 1848, defeat in 1850, armed guard in 1860.",
+   "id": 120
+  },
+  {
+   "z": 12,
+   "q": "By the last quarter of the nineteenth century, how had nationalism changed?",
+   "o": [
+    "It kept its idealistic liberal-democratic sentiment",
+    "It became a narrow creed with limited ends, with groups increasingly intolerant of each other and ever ready to go to war",
+    "It was replaced by liberalism",
+    "It became a purely economic doctrine"
+   ],
+   "a": 1,
+   "n": [
+    "That sentiment belonged to the first half of the century and is exactly what was lost.",
+    null,
+    "Liberalism was the earlier ally of nationalism, not its replacement.",
+    "The economic argument belongs to List and the zollverein in the 1830s."
+   ],
+   "w": "By the last quarter of the nineteenth century nationalism no longer retained its idealistic liberal-democratic sentiment of the first half of the century, but became a narrow creed with limited ends; nationalist groups became increasingly intolerant of each other and ever ready to go to war, while the major European powers manipulated the nationalist aspirations of subject peoples to further their own imperialist aims. This is the chapter's turn from hope to catastrophe.",
+   "id": 121
+  },
+  {
+   "z": 12,
+   "q": "After 1871, the most serious source of nationalist tension in Europe was:",
+   "o": [
+    "The Rhineland",
+    "The Balkans",
+    "Poland",
+    "Ireland"
+   ],
+   "a": 1,
+   "n": [
+    "The Rhineland appears only in the caption about Napoleon's losses after Leipzig.",
+    null,
+    "Poland is the chapter's earlier example, from the partitions and the 1831 rebellion.",
+    "Ireland's incorporation into the United Kingdom belongs to 1801."
+   ],
+   "w": "The most serious source of nationalist tension in Europe after 1871 was the area called the Balkans: a region of geographical and ethnic variation comprising modern-day Romania, Bulgaria, Albania, Greece, Macedonia, Croatia, Bosnia-Herzegovina, Slovenia, Serbia and Montenegro, whose inhabitants were broadly known as the Slavs. Note the date, 1871 — the same year Germany is unified, so the age of unification and the age of tension begin together.",
+   "id": 122
+  },
+  {
+   "z": 12,
+   "q": "On what basis did the Balkan peoples claim independence or political rights?",
+   "o": [
+    "On nationality, using history to prove they had once been independent before being subjugated by foreign powers",
+    "On religious authority granted by the Ottoman Sultan",
+    "On the terms of the Treaty of Vienna",
+    "On economic self-sufficiency"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "The Ottoman Empire was the power they were breaking away from, one nationality at a time.",
+    "Vienna in 1815 dealt with western and central Europe and aimed to prevent such claims.",
+    "Economic arguments belong to the zollverein section."
+   ],
+   "w": "The Balkan peoples based their claims for independence or political rights on nationality and used history to prove that they had once been independent but had subsequently been subjugated by foreign powers, so the rebellious nationalities thought of their struggles as attempts to win back long-lost independence. History as a title deed — that is the argument, and it is why romantic nationalism made the region explosive as the Ottoman Empire disintegrated.",
+   "id": 123
+  },
+  {
+   "z": 12,
+   "q": "Which of these powers is <b>not</b> among those the chapter names as competing over the Balkans?",
+   "o": [
+    "Russia",
+    "Germany",
+    "France",
+    "Austro-Hungary"
+   ],
+   "a": 2,
+   "n": [
+    "Russia is on the list.",
+    "Germany is on the list.",
+    null,
+    "Austro-Hungary is on the list, along with England."
+   ],
+   "w": "The chapter names four: Russia, Germany, England and Austro-Hungary, each keen on countering the hold of the other powers over the Balkans and extending its own control. France, so central to the earlier sections, is absent from this particular list. During this period there was intense rivalry among the European powers over trade and colonies as well as naval and military might, and this led to a series of wars in the region and finally the First World War.",
+   "id": 124
+  },
+  {
+   "z": 12,
+   "q": "How successful was the Ottoman Empire's attempt to strengthen itself through modernisation and internal reforms?",
+   "o": [
+    "It succeeded and held the Balkans together",
+    "It had very little success, and its European subject nationalities broke away one by one",
+    "It refused to attempt any reform",
+    "It succeeded until 1914"
+   ],
+   "a": 1,
+   "n": [
+    "The region became very explosive rather than stable.",
+    null,
+    "It did attempt reform all through the nineteenth century — the chapter says so.",
+    "The break-up was already under way well before 1914."
+   ],
+   "w": "All through the nineteenth century the Ottoman Empire had sought to strengthen itself through modernisation and internal reforms but with very little success, and one by one its European subject nationalities broke away from its control and declared independence. That hedge — 'very little success' rather than 'no attempt' — is the sort of phrasing exam questions are built on. Greece in 1832 was the first of those departures.",
+   "id": 125
+  },
+  {
+   "z": 12,
+   "q": "What does the chapter say about anti-imperial nationalist movements outside Europe?",
+   "o": [
+    "They copied European nationalism exactly",
+    "European ideas of nationalism were nowhere replicated; people everywhere developed their own specific variety of nationalism",
+    "They rejected the idea of the nation-state",
+    "They were led by European liberals"
+   ],
+   "a": 1,
+   "n": [
+    "The chapter states the opposite in an emphatic sentence.",
+    null,
+    "They all struggled to form independent nation-states.",
+    "They were inspired by a sense of collective national unity forged in confrontation with imperialism, not by European leadership."
+   ],
+   "w": "Nationalism aligned with imperialism led Europe to disaster in 1914, but meanwhile colonised countries began to oppose imperial domination; these anti-imperial movements were nationalist in that they all struggled to form independent nation-states, and European ideas of nationalism were nowhere replicated, for people everywhere developed their own specific variety of nationalism. Yet the idea that societies should be organised into 'nation-states' came to be accepted as natural and universal — which is the chapter's closing claim, and the bridge to the Indian chapters that follow.",
+   "id": 126
+  },
+  {
+   "z": 12,
+   "q": "According to the chapter's date list, what happened in 1905?",
+   "o": [
+    "Slav nationalism gathers force in the Habsburg and Ottoman Empires",
+    "The First World War begins",
+    "Germany is unified",
+    "The Balkan wars end"
+   ],
+   "a": 0,
+   "n": [
+    null,
+    "Nationalism aligned with imperialism led Europe to disaster in 1914.",
+    "German unification is dated 1866-1871.",
+    "The chapter mentions a series of wars in the region without giving them an end date."
+   ],
+   "w": "1905: Slav nationalism gathers force in the Habsburg and Ottoman Empires. It is the last entry in the chapter's date box and the only one after 1871, which makes it easy to forget and easy to test. Pair it with the closing narrative: 1905 pressure inside the two empires, 1914 disaster for the whole continent.",
+   "id": 127
+  }
+ ]
+};
+var QUESTIONS = BANK.questions;
+var ZONES  = BANK.meta.zones;
+var RANKS  = BANK.meta.ranks;
+var SEQ    = BANK.meta.seq;
+var SYMBOLS= BANK.meta.symbols;
+var WHOSWHO= BANK.meta.whoswho;
+var SORT   = BANK.meta.sort;
+var CAUSE  = BANK.meta.cause;
+var NUMBERS= BANK.meta.numbers;
+
+var FULL = 15, SECOND = 5, BOSS_N = 20, BOSS_PASS = 16;
+var KEYS = ["A","B","C","D"];
+var NUDGES = [
+  "Ruled one out. That is real progress \u2014 pick again.",
+  "Good elimination. Have another go.",
+  "Not this one, but you are circling the right area.",
+  "One down. The card is still open."
+];
+
+/* ================= STORAGE ================= */
+var mem = {};
+var Store = {
+  get:function(k){
+    try{ return window.storage.get(k).then(function(r){ return r ? JSON.parse(r.value) : null; }).catch(function(){ return mem[k]||null; }); }
+    catch(e){ return Promise.resolve(mem[k]||null); }
+  },
+  set:function(k,v){
+    mem[k]=v;
+    try{ var p = window.storage.set(k, JSON.stringify(v)); if(p && p.catch) p.catch(function(){}); }catch(e){}
+  }
+};
+var S = { c:0, solved:{}, retried:{}, games:{}, passed:false };
+function save(){ Store.set("nationalism-eu", S); }
+function load(){
+  var r;
+  try{ r = Store.get("nationalism-eu"); }catch(e){ r = null; }
+  if (r && r.then) r.then(function(d){ merge(d); boot(); }, function(){ boot(); });
+  else { merge(r); boot(); }
+}
+function merge(d){
+  if (d && typeof d.c === "number"){
+    S.c = d.c; S.passed = !!d.passed;
+    S.solved = d.solved || {}; S.retried = d.retried || {}; S.games = d.games || {};
+  }
+}
+
+/* ================= HELPERS ================= */
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function solvedCount(){ return Object.keys(S.solved).length; }
+function rankIdx(){ var r=0; for(var i=0;i<RANKS.length;i++) if(S.c>=RANKS[i].at) r=i; return r; }
+function addC(n){ S.c += n; paint(); save(); }
+function stampSVG(full){
+  var col = full ? "#2E7A5E" : "#B48A1E";
+  return '<svg class="sq" width="15" height="18" viewBox="0 0 15 18" aria-hidden="true">'+
+    '<rect x="1" y="1" width="13" height="16" fill="'+col+'" stroke="#EDE5CE" stroke-width="1" stroke-dasharray="1.6 1.4"/>'+
+    '<circle cx="7.5" cy="7.5" r="3.2" fill="none" stroke="#EDE5CE" stroke-width=".9"/>'+
+    '<text x="7.5" y="15.4" text-anchor="middle" font-family="monospace" font-size="4.2" fill="#EDE5CE">'+(full?"15":"5")+'</text></svg>';
+}
+function postmark(){
+  return '<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">'+
+    '<circle cx="15" cy="15" r="12.5" fill="none" stroke="#43A47C" stroke-width="1.4"/>'+
+    '<circle cx="15" cy="15" r="9" fill="none" stroke="#43A47C" stroke-width=".7" stroke-dasharray="2 2"/>'+
+    '<text x="15" y="13.4" text-anchor="middle" font-family="monospace" font-size="4.6" fill="#43A47C">CLEARED</text>'+
+    '<text x="15" y="19.6" text-anchor="middle" font-family="monospace" font-size="6" fill="#43A47C">1848</text></svg>';
+}
+
+/* ================= PAINT ================= */
+function paint(){
+  var ri = rankIdx(), r = RANKS[ri], top = RANKS[RANKS.length-1].at;
+  var mark = document.getElementById("mark");
+  mark.className = "rankmark" + (ri === RANKS.length-1 ? " arrived" : ri >= RANKS.length-3 ? " near" : "");
+  document.getElementById("markVal").textContent = (ri === RANKS.length-1) ? "at the statue" : "in the train";
+  document.getElementById("markWho").textContent = r.name;
+  document.getElementById("markPos").textContent = "POSITION " + (ri+1) + " / " + RANKS.length;
+  document.getElementById("bar").style.width = Math.min(100, (S.c/top)*100) + "%";
+  document.getElementById("cval").textContent = S.c;
+  document.getElementById("solvedCt").textContent = solvedCount() + " / " + QUESTIONS.length + " solved";
+  document.getElementById("nextUp").textContent = (ri === RANKS.length-1)
+    ? "Statue reached" : "Next: " + RANKS[ri+1].name + " at " + RANKS[ri+1].at + " c";
+  var tr = document.getElementById("train");
+  if (!tr.dataset.ticked){
+    RANKS.forEach(function(x){ if(!x.at) return; var u=document.createElement("u"); u.style.left=((x.at/top)*100)+"%"; tr.appendChild(u); });
+    tr.dataset.ticked="1";
+  }
+  paintSheet(); paintZones();
+}
+var sheetDrawn = -1;
+function paintSheet(){
+  var el = document.getElementById("sheetStrip");
+  var full = 0, second = 0;
+  Object.keys(S.solved).forEach(function(id){ if(S.retried[id]) second++; else full++; });
+  var n = full + second;
+  if (n === sheetDrawn) return;
+  sheetDrawn = n;
+  if (!n){ el.innerHTML = '<span class="more">Your sheet is empty. Every question you land mints a stamp.</span>'; return; }
+  var cap = Math.min(n, 34), h = "", drawnFull = Math.min(full, cap);
+  for (var i=0;i<drawnFull;i++) h += stampSVG(true);
+  for (var j=drawnFull;j<cap;j++) h += stampSVG(false);
+  if (n > cap) h += '<span class="more">+'+(n-cap)+'</span>';
+  h += '<span class="more">'+full+' full &middot; '+second+' second-pick</span>';
+  el.innerHTML = h;
+}
+function zoneStats(zid){
+  var qs = QUESTIONS.filter(function(q){ return q.z === zid; });
+  return { total: qs.length, done: qs.filter(function(q){ return S.solved[q.id]; }).length };
+}
+function paintZones(){
+  var g = document.getElementById("zoneGrid");
+  if (!g.dataset.built){
+    g.innerHTML = ZONES.map(function(z){
+      return '<button class="tile" data-zone="'+z.id+'">'+
+        '<span class="zn">ZONE '+(z.id<10?"0":"")+z.id+'</span>'+
+        '<span class="nm">'+z.name+'</span>'+
+        '<span class="ct" id="zc-'+z.id+'"></span>'+
+        '<span class="mark" id="zm-'+z.id+'"></span></button>';
+    }).join("");
+    g.dataset.built = "1";
+  }
+  ZONES.forEach(function(z){
+    var st = zoneStats(z.id);
+    var b = g.querySelector('[data-zone="'+z.id+'"]');
+    var done = st.done === st.total;
+    b.className = "tile" + (done ? " done" : st.done ? " part" : "");
+    document.getElementById("zc-"+z.id).textContent = st.done + " / " + st.total + (done ? " · cleared" : "");
+    document.getElementById("zm-"+z.id).innerHTML = done ? postmark() : "";
+  });
+  var gm = S.games || {};
+  document.getElementById("c-seq").textContent   = gm.seq   ? "Cleared" : "Seven dates, in order";
+  document.getElementById("c-sym").textContent   = gm.sym   ? "Cleared" : SYMBOLS.length + " attributes";
+  document.getElementById("c-who").textContent   = gm.who   ? "Cleared" : WHOSWHO.length + " people";
+  document.getElementById("c-sort").textContent  = gm.sort  ? "Cleared" : SORT.cards.length + " cards, three actors";
+  document.getElementById("c-cause").textContent = gm.cause ? "Cleared" : CAUSE.length + " outcomes";
+  document.getElementById("c-boss").textContent  = S.passed ? "Passed · the crown was offered"
+    : BOSS_N + " questions · " + BOSS_PASS + " first-try picks passes";
+  document.getElementById("c-notes").textContent = solvedCount() + " notes written so far";
+}
+
+/* ================= NAV ================= */
+function go(id, arg){
+  var screens = document.querySelectorAll(".screen");
+  for (var i=0;i<screens.length;i++) screens[i].classList.remove("on");
+  var map = { sym:"match", who:"match" };
+  var el = document.getElementById("s-" + (map[id] || id));
+  if (!el) return;
+  el.classList.add("on");
+  try{ window.scrollTo(0,0); }catch(e){}
+  if (id === "zone")  renderZone(arg);
+  if (id === "seq")   startSeq();
+  if (id === "sym")   startMatch("sym");
+  if (id === "who")   startMatch("who");
+  if (id === "sort")  startSort();
+  if (id === "cause") startCause();
+  if (id === "boss")  startBoss();
+  if (id === "notes") renderNotes();
+}
+document.addEventListener("click", function(e){
+  var t = e.target.closest ? e.target.closest("[data-go]") : null;
+  if (t){ go(t.getAttribute("data-go")); return; }
+  var z = e.target.closest ? e.target.closest("[data-zone]") : null;
+  if (z){ go("zone", parseInt(z.getAttribute("data-zone"),10)); }
+});
+
+/* ================= QUESTION CARDS ================= */
+var tried = {};
+function cardHTML(q, idx, total){
+  var solved = S.solved[q.id], re = S.retried[q.id], tr = tried[q.id] || [];
+  var h = '<article class="card" id="card-'+q.id+'">';
+  if (solved) h += '<div class="franking'+(re?' two':'')+'">'+(re?'POSTED &middot; 5 c':'FULL POSTAGE &middot; 15 c')+'</div>';
+  h += '<div class="cmeta">Q'+q.id+' &middot; '+idx+' of '+total+'</div>';
+  h += '<h3 class="qt">'+q.q+'</h3>';
+  for (var i=0;i<q.o.length;i++){
+    var out = tr.indexOf(i) > -1;
+    var cls = "opt" + (solved && i === q.a ? " right" : out ? " out" : "");
+    var dis = (solved || out) ? " disabled" : "";
+    h += '<button class="'+cls+'"'+dis+' data-q="'+q.id+'" data-i="'+i+'">'+
+         '<span class="k">'+KEYS[i]+'</span><span>'+q.o[i]+'</span></button>';
+    if ((out || (solved && i !== q.a)) && q.n[i]) h += '<div class="fb">'+q.n[i]+'</div>';
+  }
+  if (!solved && tr.length) h += '<div class="nudge">'+NUDGES[(tr.length-1) % NUDGES.length]+'</div>';
+  if (solved) h += '<div class="why"><span class="lbl">Why '+KEYS[q.a]+'</span>'+q.w+'</div>';
+  return h + '</article>';
+}
+var currentZone = 1;
+function renderZone(zid){
+  currentZone = zid;
+  var z = ZONES.filter(function(x){ return x.id === zid; })[0];
+  document.getElementById("zEyebrow").textContent = "Zone " + (zid<10?"0":"") + zid;
+  document.getElementById("zTitle").textContent = z.name;
+  document.getElementById("zSub").textContent = z.sub;
+  var qs = QUESTIONS.filter(function(q){ return q.z === zid; });
+  document.getElementById("qList").innerHTML = qs.map(function(q,i){ return cardHTML(q,i+1,qs.length); }).join("");
+}
+function redrawCard(qid){
+  var qs = QUESTIONS.filter(function(q){ return q.z === currentZone; });
+  var i = -1;
+  for (var k=0;k<qs.length;k++) if (qs[k].id === qid) i = k;
+  var old = document.getElementById("card-"+qid);
+  if (i < 0 || !old) return;
+  var tmp = document.createElement("div");
+  tmp.innerHTML = cardHTML(qs[i], i+1, qs.length);
+  old.parentNode.replaceChild(tmp.firstChild, old);
+}
+document.addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".opt[data-q]") : null;
+  if (!b || b.disabled) return;
+  var qid = parseInt(b.getAttribute("data-q"),10), i = parseInt(b.getAttribute("data-i"),10);
+  var q = null;
+  for (var k=0;k<QUESTIONS.length;k++) if (QUESTIONS[k].id === qid) q = QUESTIONS[k];
+  if (!q || S.solved[qid]) return;
+  if (!tried[qid]) tried[qid] = [];
+  if (i === q.a){
+    var clean = tried[qid].length === 0;
+    S.solved[qid] = 1;
+    if (!clean) S.retried[qid] = 1;
+    sheetDrawn = -1;
+    addC(clean ? FULL : SECOND);
+  } else if (tried[qid].indexOf(i) === -1){
+    tried[qid].push(i);
+  }
+  redrawCard(qid);
+  save();
+});
+
+/* ================= SPRINT ================= */
+var seqPlaced, seqT, seqStart;
+function startSeq(){
+  seqPlaced = [];
+  document.getElementById("seqTitle").textContent = SEQ.title;
+  document.getElementById("seqSub").textContent = SEQ.sub;
+  document.getElementById("seqOut").innerHTML = "";
+  document.getElementById("seqSlots").innerHTML = SEQ.items.map(function(_,i){
+    return '<div class="slot" id="sl'+i+'"><span class="num">'+(i+1)+'</span><span>&mdash; empty &mdash;</span></div>';
+  }).join("");
+  var pool = document.getElementById("seqPool");
+  pool.innerHTML = "";
+  shuffle(SEQ.items.map(function(_,i){ return i; })).forEach(function(i){
+    var b = document.createElement("button");
+    b.className = "chip"; b.innerHTML = SEQ.items[i]; b.setAttribute("data-i", i);
+    b.onclick = function(){ placeSeq(b,i); };
+    pool.appendChild(b);
+  });
+  seqStart = Date.now();
+  if (seqT) clearInterval(seqT);
+  seqT = setInterval(function(){
+    var el = document.getElementById("seqClock");
+    if (el) el.textContent = ((Date.now()-seqStart)/1000).toFixed(1) + " s";
+  }, 100);
+}
+function placeSeq(btn, idx){
+  var pos = seqPlaced.length;
+  if (pos >= SEQ.items.length) return;
+  seqPlaced.push(idx);
+  btn.className = "chip used";
+  var s = document.getElementById("sl"+pos);
+  s.className = "slot filled";
+  s.innerHTML = '<span class="num">'+(pos+1)+'</span><span>'+SEQ.items[idx]+'</span>';
+  if (seqPlaced.length === SEQ.items.length) judgeSeq();
+}
+function judgeSeq(){
+  if (seqT) clearInterval(seqT);
+  var secs = (Date.now()-seqStart)/1000;
+  var ok = seqPlaced.every(function(v,i){ return v === i; });
+  var out = document.getElementById("seqOut");
+  if (ok){
+    var first = !S.games.seq;
+    var award = first ? (secs <= 30 ? 60 : 45) : 8;
+    if (first) S.games.seq = 1;
+    addC(award);
+    out.innerHTML = '<div class="result good"><b>Correct order.</b> '+secs.toFixed(1)+' seconds. '+
+      (secs<=30 ? 'Under thirty &mdash; that is exam speed.' : 'Run it again and try to get under thirty seconds.')+
+      ' <b>+'+award+' c</b></div>';
+  } else {
+    out.innerHTML = '<div class="result">Not quite, and nothing is lost. The chapter\'s order is:<br><br>'+
+      SEQ.items.map(function(x,i){ return '<b>'+(i+1)+'.</b> '+x; }).join('<br>')+
+      '<br><br>Read it once and run it again. It sticks faster the second time.</div>';
+  }
+  out.innerHTML += '<button class="btn" onclick="startSeq()">Run it again</button><button class="btn ghost" data-go="home">Back to the procession</button>';
+  save(); paint();
+}
+
+/* ================= MATCHING BOARDS ================= */
+var mData, mKey, mSel, mDone;
+var M_META = {
+  sym:{ title:"Meanings of the symbols", sub:"Box 3, straight off the page. Tap an attribute on the left, then its significance on the right.", award:50, close:"The two to keep apart: the sword alone means readiness to fight, the olive branch around it means willingness to make peace." },
+  who:{ title:"Who's who in the chapter", sub:"Tap a name on the left, then what the chapter says they did.", award:55, close:"Four writers are quoted in this chapter and they are the ones most often confused: List the economist, Wolff the journalist, Welcker the Frankfurt liberal, Otto-Peters the feminist editor." }
+};
+function startMatch(key){
+  mKey = key; mData = (key === "sym") ? SYMBOLS : WHOSWHO;
+  var meta = M_META[key];
+  mSel = null; mDone = 0;
+  document.getElementById("mTitle").textContent = meta.title;
+  document.getElementById("mSub").textContent = meta.sub;
+  document.getElementById("matchOut").innerHTML = "";
+  var L = shuffle(mData.map(function(_,i){ return i; }));
+  var R = shuffle(mData.map(function(_,i){ return i; }));
+  var h = "";
+  for (var r=0;r<mData.length;r++){
+    h += '<button class="pair" data-side="L" data-i="'+L[r]+'">'+mData[L[r]][0]+'</button>';
+    h += '<button class="pair" data-side="R" data-i="'+R[r]+'">'+mData[R[r]][1]+'</button>';
+  }
+  var g = document.getElementById("matchGrid");
+  g.innerHTML = h;
+  var btns = g.querySelectorAll(".pair");
+  for (var i=0;i<btns.length;i++) btns[i].onclick = (function(b){ return function(){ matchTap(b); }; })(btns[i]);
+}
+function matchTap(b){
+  if (b.className.indexOf("matched") > -1) return;
+  var out = document.getElementById("matchOut");
+  if (b.getAttribute("data-side") === "L"){
+    var ls = document.querySelectorAll('.pair[data-side="L"]');
+    for (var i=0;i<ls.length;i++) ls[i].className = ls[i].className.replace(" sel","");
+    b.className += " sel"; mSel = b; return;
+  }
+  if (!mSel){ out.innerHTML = '<div class="result">Pick one on the left first.</div>'; return; }
+  var li = parseInt(mSel.getAttribute("data-i"),10), ri = parseInt(b.getAttribute("data-i"),10);
+  if (li === ri){
+    mSel.className = "pair matched"; b.className = "pair matched";
+    out.innerHTML = '<div class="result good"><b>'+mData[li][0]+'</b> &mdash; '+mData[li][2]+'</div>';
+    mSel = null; mDone++;
+    if (mDone === mData.length){
+      var first = !S.games[mKey];
+      var award = first ? M_META[mKey].award : 8;
+      if (first) S.games[mKey] = 1;
+      addC(award);
+      out.innerHTML = '<div class="result good"><b>Board complete.</b> '+M_META[mKey].close+' <b>+'+award+' c</b></div>'+
+        '<button class="btn" onclick="startMatch(mKey)">Run it again</button><button class="btn ghost" data-go="home">Back to the procession</button>';
+      save(); paint();
+    }
+  } else {
+    b.className += " nope";
+    setTimeout(function(){ b.className = b.className.replace(" nope",""); }, 320);
+    out.innerHTML = '<div class="result">Not that pairing. Nothing lost &mdash; try another.</div>';
+  }
+}
+
+/* ================= SORTING ================= */
+var sortQueue, sortPlaced;
+function startSort(){
+  sortQueue = shuffle(SORT.cards.map(function(_,i){ return i; }));
+  sortPlaced = [[],[],[]];
+  document.getElementById("sortOut").innerHTML = "";
+  var cols = document.getElementById("sortCols");
+  cols.innerHTML = SORT.cols.map(function(c,i){ return '<button class="colbtn" data-c="'+i+'">'+c+'</button>'; }).join("");
+  var bs = cols.querySelectorAll(".colbtn");
+  for (var i=0;i<bs.length;i++) bs[i].onclick = (function(b){ return function(){ sortPick(parseInt(b.getAttribute("data-c"),10), b); }; })(bs[i]);
+  nextSort();
+}
+function nextSort(){
+  document.getElementById("sortTally").innerHTML = SORT.cols.map(function(c,i){
+    return '<div>'+c+'<span>'+(sortPlaced[i].join("<br>") || "&mdash;")+'</span></div>';
+  }).join("");
+  if (!sortQueue.length){
+    document.getElementById("sortCard").textContent = "All " + SORT.cards.length + " sorted.";
+    document.getElementById("sortCols").innerHTML = "";
+    var first = !S.games.sort;
+    var award = first ? 55 : 8;
+    if (first) S.games.sort = 1;
+    addC(award);
+    document.getElementById("sortOut").innerHTML =
+      '<div class="result good"><b>Sorted.</b> The pattern: the revolutionaries built a nation out of France, Napoleon exported the administration of one, and Vienna tried to unbuild both while quietly keeping his 39-state confederation. <b>+'+award+' c</b></div>'+
+      '<button class="btn" onclick="startSort()">Run it again</button><button class="btn ghost" data-go="home">Back to the procession</button>';
+    save(); paint();
+    return;
+  }
+  document.getElementById("sortCard").innerHTML = SORT.cards[sortQueue[0]][0];
+}
+function sortPick(col, btn){
+  var card = SORT.cards[sortQueue[0]];
+  if (col === card[1]){
+    sortPlaced[col].push(card[0]);
+    sortQueue.shift();
+    document.getElementById("sortOut").innerHTML = "";
+    nextSort();
+  } else {
+    btn.className += " shake";
+    setTimeout(function(){ btn.className = btn.className.replace(" shake",""); }, 320);
+    document.getElementById("sortOut").innerHTML = '<div class="result">Not that column. <b>Hint:</b> '+card[2]+'</div>';
+  }
+}
+
+/* ================= DIAGNOSIS ================= */
+var cIdx, cTried;
+function startCause(){
+  cIdx = 0; showCause();
+}
+function showCause(){
+  var body = document.getElementById("causeBody");
+  if (cIdx >= CAUSE.length){
+    var first = !S.games.cause;
+    var award = first ? 50 : 8;
+    if (first) S.games.cause = 1;
+    addC(award);
+    body.innerHTML = '<div class="result good"><b>All six diagnosed.</b> Every one of these is a chain the chapter states outright &mdash; the trick is that a plausible cause is not the same as the stated one. <b>+'+award+' c</b></div>'+
+      '<button class="btn" onclick="startCause()">Run it again</button><button class="btn ghost" data-go="home">Back to the procession</button>';
+    save(); paint();
+    return;
+  }
+  var item = CAUSE[cIdx];
+  cTried = [];
+  var h = '<div class="cmeta" style="color:var(--dim);font-family:var(--mono);font-size:9px;letter-spacing:.14em;margin:14px 0 6px">OUTCOME '+(cIdx+1)+' OF '+CAUSE.length+'</div>';
+  h += '<div class="sortcard">'+item.o+'</div>';
+  h += '<div class="cols" id="causeOpts">'+item.opts.map(function(o,i){
+        return '<button class="colbtn" data-ci="'+i+'">'+o+'</button>'; }).join("")+'</div>';
+  h += '<div id="causeOut"></div>';
+  body.innerHTML = h;
+  var bs = document.querySelectorAll("#causeOpts .colbtn");
+  for (var i=0;i<bs.length;i++) bs[i].onclick = (function(b){ return function(){ causePick(parseInt(b.getAttribute("data-ci"),10), b); }; })(bs[i]);
+}
+function causePick(i, btn){
+  var item = CAUSE[cIdx];
+  var out = document.getElementById("causeOut");
+  if (i === item.a){
+    var bs = document.querySelectorAll("#causeOpts .colbtn");
+    for (var k=0;k<bs.length;k++) bs[k].disabled = true;
+    btn.style.borderColor = "var(--stamp-lt)";
+    out.innerHTML = '<div class="result good">'+item.why+'</div><button class="btn green" id="causeNext">'+
+      (cIdx === CAUSE.length-1 ? "Finish" : "Next outcome")+'</button>';
+    document.getElementById("causeNext").onclick = function(){ cIdx++; showCause(); };
+  } else {
+    if (cTried.indexOf(i) === -1) cTried.push(i);
+    btn.disabled = true; btn.style.opacity = ".5";
+    out.innerHTML = '<div class="result">That is not the cause the chapter gives. '+NUDGES[(cTried.length-1) % NUDGES.length]+'</div>';
+  }
+}
+
+/* ================= BOSS ================= */
+var bSet, bIdx, bFirst, bTried;
+function startBoss(){
+  var pool = [];
+  QUESTIONS.forEach(function(q){
+    pool.push(q);
+    if (S.retried[q.id] || !S.solved[q.id]) pool.push(q);
+  });
+  var pick = [], seen = {};
+  shuffle(pool).forEach(function(q){ if (!seen[q.id] && pick.length < BOSS_N){ seen[q.id]=1; pick.push(q); } });
+  bSet = pick; bIdx = 0; bFirst = 0;
+  document.getElementById("bossTitle").textContent = "The Frankfurt Parliament";
+  showBoss();
+}
+function showBoss(){
+  if (bIdx >= bSet.length) return finishBoss();
+  var q = bSet[bIdx];
+  bTried = [];
+  var h = '<div class="cmeta" style="color:var(--dim);font-family:var(--mono);font-size:9px;letter-spacing:.14em;margin:12px 0 6px">DEPUTY\u2019S QUESTION '+(bIdx+1)+' OF '+bSet.length+' &middot; ZONE '+(q.z<10?"0":"")+q.z+'</div>';
+  h += '<div class="card" id="bossCard"><h3 class="qt">'+q.q+'</h3>';
+  for (var i=0;i<q.o.length;i++){
+    h += '<button class="opt" data-bi="'+i+'"><span class="k">'+KEYS[i]+'</span><span>'+q.o[i]+'</span></button>';
+  }
+  h += '<div id="bossFb"></div></div><div id="bossNav"></div>';
+  document.getElementById("bossBody").innerHTML = h;
+  var bs = document.querySelectorAll("#bossCard .opt");
+  for (var k=0;k<bs.length;k++) bs[k].onclick = (function(b){ return function(){ bossPick(parseInt(b.getAttribute("data-bi"),10), b); }; })(bs[k]);
+}
+function bossPick(i, btn){
+  var q = bSet[bIdx];
+  if (i === q.a){
+    if (bTried.length === 0) bFirst++;
+    if (!S.solved[q.id]){
+      S.solved[q.id] = 1;
+      if (bTried.length) S.retried[q.id] = 1;
+      sheetDrawn = -1;
+      addC(bTried.length ? SECOND : FULL);
+    }
+    var bs = document.querySelectorAll("#bossCard .opt");
+    for (var k=0;k<bs.length;k++){ bs[k].disabled = true; if (k === q.a) bs[k].className = "opt right"; }
+    document.getElementById("bossFb").innerHTML = '<div class="why"><span class="lbl">Why '+KEYS[q.a]+'</span>'+q.w+'</div>';
+    document.getElementById("bossNav").innerHTML = '<button class="btn" id="bossNext">'+
+      (bIdx === bSet.length-1 ? "See the vote" : "Next question")+'</button>';
+    document.getElementById("bossNext").onclick = function(){ bIdx++; showBoss(); };
+    save(); paint();
+  } else {
+    if (bTried.indexOf(i) === -1) bTried.push(i);
+    btn.className = "opt out"; btn.disabled = true;
+    var fb = q.n[i] ? '<div class="fb" style="margin-left:0">'+q.n[i]+'</div>' : '';
+    document.getElementById("bossFb").innerHTML = fb + '<div class="nudge">'+NUDGES[(bTried.length-1) % NUDGES.length]+'</div>';
+  }
+}
+function finishBoss(){
+  var pct = Math.round(bFirst / bSet.length * 100), h;
+  if (bFirst >= BOSS_PASS){
+    if (!S.passed){ S.passed = true; addC(150); }
+    h = '<div class="banner"><div class="big">THE CROWN IS OFFERED</div>'+
+        '<p class="small" style="margin-top:9px;color:#4A5A4E">'+bFirst+' of '+bSet.length+' on first pick ('+pct+'%). Your constitution goes through and the deputies offer the crown to a monarch subject to a parliament &mdash; which is exactly where the real assembly of 1848 got to, before Friedrich Wilhelm IV refused it.</p></div>';
+  } else {
+    h = '<div class="result"><b>'+bFirst+' of '+bSet.length+' on first pick ('+pct+'%).</b> The vote falls short of '+BOSS_PASS+' this time &mdash; and you keep every centime you have earned. The chamber draws harder on the questions you needed two goes at, so sitting again is the revision itself.</div>';
+  }
+  document.getElementById("bossTitle").textContent = bFirst + " of " + bSet.length + " on first pick";
+  document.getElementById("bossBody").innerHTML = h +
+    '<button class="btn" onclick="startBoss()">Sit the assembly again</button>'+
+    '<button class="btn ghost" data-go="notes">Open the revision sheet</button>'+
+    '<button class="btn ghost" data-go="home">Back to the procession</button>';
+  save(); paint();
+}
+
+/* ================= NOTES ================= */
+function renderNotes(){
+  var h = "", any = false;
+  ZONES.forEach(function(z){
+    var qs = QUESTIONS.filter(function(q){ return q.z === z.id && S.solved[q.id]; });
+    if (!qs.length) return;
+    any = true;
+    h += '<div class="note-sec"><h3>'+(z.id<10?"0":"")+z.id+' &middot; '+z.name+'</h3>';
+    qs.forEach(function(q){
+      h += '<p class="note"><em>'+q.q.replace(/<[^>]+>/g,"")+'</em>'+q.w+'</p>';
+    });
+    h += '</div>';
+  });
+  document.getElementById("notesBody").innerHTML = any ? h :
+    '<div class="result">Nothing here yet. Land a few questions and this sheet writes itself. The number board below is already open.</div>';
+  document.getElementById("numTable").innerHTML = NUMBERS.map(function(r){
+    return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';
+  }).join("");
+}
+
+/* ================= BOOT ================= */
+document.getElementById("resetBtn").onclick = function(){
+  S = { c:0, solved:{}, retried:{}, games:{}, passed:false };
+  tried = {}; sheetDrawn = -1;
+  save(); paint(); go("home");
+};
+function boot(){ paint(); }
+load();
+</script>
+</body>
+</html>
